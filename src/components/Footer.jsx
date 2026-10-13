@@ -1,5 +1,5 @@
-import { Github, Linkedin, Mail } from 'lucide-react'
-import { config, navigation } from '../data/content'
+import { Github, Linkedin, Mail } from "lucide-react";
+import { config, navigation } from "../data/content";
 
 export default function Footer() {
   return (
@@ -9,11 +9,15 @@ export default function Footer() {
           <div>
             <div className="text-xl font-semibold mb-2">{config.name}</div>
             <p className="text-sm text-[#a1a1a1]">
-              Création de landing pages et sites vitrines modernes.
+              Conception et développement de sites web et landing pages sur
+              mesure.
             </p>
           </div>
 
-          <nav aria-label="Navigation de pied de page" className="flex items-center gap-6">
+          <nav
+            aria-label="Navigation de pied de page"
+            className="flex items-center gap-6"
+          >
             {navigation.map((link) => (
               <a
                 key={link.href}
@@ -59,5 +63,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
