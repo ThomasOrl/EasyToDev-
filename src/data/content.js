@@ -53,7 +53,7 @@ export const services = [
 export const pricing = [
   {
     name: "Starter",
-    price: 390,
+    price: 299,
     description: "Pour une landing page simple et efficace.",
     delivery: "Livraison sous 1 semaine",
     features: [
@@ -70,7 +70,7 @@ export const pricing = [
   },
   {
     name: "Pro",
-    price: 690,
+    price: 599,
     description: "Pour une présence web plus complète.",
     delivery: "Livraison sous 2 à 3 semaines",
     features: [
@@ -90,7 +90,7 @@ export const pricing = [
   },
   {
     name: "Premium",
-    price: 1190,
+    price: 1099,
     description: "Pour les projets nécessitant une expérience plus poussée.",
     delivery: "Livraison en fonction du projet",
     features: [
@@ -129,13 +129,13 @@ export const portfolio = [
     tags: ["Suivi sportif", "Fitness", "Application web"],
   },
   {
-    title: "Jarvis AI",
-    category: "Assistant IA",
+    title: "Stativo",
+    category: "Application de suivi de match de Foot",
     description:
-      "Un assistant conversationnel conçu pour répondre aux questions et accompagner les utilisateurs au quotidien.",
-    image: "/JarvisImage.png",
-    url: "https://JarvisAI.be",
-    tags: ["IA", "Assistant", "Conversationnel"],
+      "Une app qui s'adapte à votre club et vos envies",
+    image: "/stativoImage.png",
+    url: "https://stativo.onrender.com/welcome",
+    tags: ["Football", "Statistiques", "Application web"],
   },
 ];
 
@@ -213,7 +213,7 @@ export const faq = [
   {
     question: "Combien coûte une landing page ?",
     answer:
-      "Les tarifs commencent à 390€ prix hors TVA pour une landing page simple. Chaque projet étant unique, un devis personnalisé est proposé après discussion de vos besoins.",
+      "Les tarifs commencent à 299€ prix hors TVA pour une landing page simple. Chaque projet étant unique, un devis personnalisé est proposé après discussion de vos besoins.",
   },
   {
     question: "Combien de temps faut-il pour réaliser un projet ?",
