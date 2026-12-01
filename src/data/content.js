@@ -130,12 +130,12 @@ export const portfolio = [
   },
   {
     title: "Stativo",
-    category: "Application de suivi de match de Foot",
+    category: "Application de suivi de matchs",
     description:
-      "Une app qui s'adapte à votre club et vos envies",
+      "Une application pour suivre votre club, consulter ses statistiques et vivre chaque match.",
     image: "/stativoImage.png",
     url: "https://stativo.onrender.com/welcome",
-    tags: ["Football", "Statistiques", "Application web"],
+    tags: ["Football", "Stats", "Application web"],
   },
 ];
 
