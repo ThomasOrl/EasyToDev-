@@ -3,7 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { config } from "../data/content";
 
 const projectEmailLink = `mailto:${config.email}?subject=${encodeURIComponent(
-  "Parlons de mon projet",
+  "Appel gratuit de 20 minutes",
+)}&body=${encodeURIComponent(
+  [
+    "Bonjour Thomas,",
+    "",
+    "Mon activité :",
+    "Ce qui me prend du temps, ou ce que je veux améliorer :",
+    "Les outils que j'utilise déjà :",
+    "Mes disponibilités pour un appel :",
+  ].join("\r\n"),
 )}`;
 
 export default function CTA() {
@@ -16,18 +25,18 @@ export default function CTA() {
           viewport={{ once: true }}
           className="contact-cta p-12 md:p-20 rounded-3xl border border-[#222] text-center"
         >
-          <p className="contact-cta__eyebrow">VOTRE PROJET COMMENCE ICI</p>
+          <p className="contact-cta__eyebrow">APPEL GRATUIT DE 20 MINUTES</p>
           <h2 className="text-4xl md:text-5xl font-semibold mb-6 contact-cta__title">
-            Donnons vie à votre projet.
+            Où perdez-vous le plus de temps ?
           </h2>
           <p className="text-xl text-[#a1a1a1] max-w-2xl mx-auto mb-10">
-            Parlons de votre projet et de vos objectifs.
+            Une tâche à automatiser ou un site à créer : on en parle, sans engagement.
           </p>
           <a
             href={projectEmailLink}
             className="btn btn-primary text-lg contact-cta__button"
           >
-            Parler de mon projet
+            Réserver mon appel
             <ArrowRight size={20} />
           </a>
           <div className="contact-cta__details">

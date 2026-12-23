@@ -9,14 +9,13 @@ export default function Footer() {
           <div>
             <div className="text-xl font-semibold mb-2">{config.name}</div>
             <p className="text-sm text-[#a1a1a1]">
-              Conception et développement de sites web et landing pages sur
-              mesure.
+              Automatisation, IA et sites web pour petites entreprises.
             </p>
           </div>
 
           <nav
             aria-label="Navigation de pied de page"
-            className="flex items-center gap-6"
+            className="flex flex-wrap items-center justify-center gap-6"
           >
             {navigation.map((link) => (
               <a

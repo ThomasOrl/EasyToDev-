@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import Services from "./components/Services";
+import Automation from "./components/Automation";
 import Pricing from "./components/Pricing";
 import Portfolio from "./components/Portfolio";
 import Process from "./components/Process";
@@ -26,11 +27,12 @@ function App() {
         <main>
           <Hero />
           <Stats />
+          <Automation />
+          <Process />
+          <WhyMe />
           <Services />
           <Pricing />
           <Portfolio />
-          <Process />
-          <WhyMe />
           <Testimonials />
           <FAQ />
           <CTA />

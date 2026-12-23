@@ -4,7 +4,7 @@ import { pricing } from "../data/content";
 
 export default function Pricing() {
   return (
-    <section className="section bg-[#0d0d0d]">
+    <section className="section">
       <div className="container">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -12,7 +12,7 @@ export default function Pricing() {
           viewport={{ once: true }}
           className="section-title mb-4"
         >
-          Des offres simples et transparentes.
+          Sites web : des offres simples et transparentes.
         </motion.h2>
         <div className="grid md:grid-cols-3 gap-6 mt-12 pricing-grid">
           {pricing.map((plan, index) => (

@@ -1,28 +1,35 @@
 import { motion } from 'framer-motion'
-import { Layout, Monitor, RefreshCw, TrendingUp } from 'lucide-react'
+import { Layout, Monitor, RefreshCw } from 'lucide-react'
 import { services } from '../data/content'
 
 const icons = {
   layout: Layout,
   monitor: Monitor,
   'refresh-cw': RefreshCw,
-  'trending-up': TrendingUp,
 }
 
 export default function Services() {
   return (
-    <section id="services" className="section">
+    <section id="sites-web" className="section">
       <div className="container">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="portfolio-kicker"
+        >
+          Sites web
+        </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="section-title mb-4"
         >
-          Tout ce qu'il faut pour une présence web qui inspire confiance.
+          Besoin d'un site ? Je m'en occupe aussi.
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div className="grid md:grid-cols-3 gap-6 mt-12">
           {services.map((service, index) => {
             const Icon = icons[service.icon]
             return (

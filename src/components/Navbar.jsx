@@ -41,7 +41,7 @@ export default function Navbar() {
             {config.name}
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8">
             {navigation.map((link) => (
               <a
                 key={link.href}
@@ -51,12 +51,8 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              className="btn btn-primary text-sm"
-            >
-              Parler de mon projet
-              <ArrowRight size={16} />
+            <a href="#contact" className="btn btn-secondary btn-nav">
+              Contact
             </a>
           </div>
 
@@ -97,7 +93,7 @@ export default function Navbar() {
               className="btn btn-primary text-lg mt-4"
               onClick={() => setMobileOpen(false)}
             >
-              Parler de mon projet
+              Appel gratuit
               <ArrowRight size={20} />
             </a>
           </div>

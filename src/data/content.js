@@ -10,17 +10,18 @@ export const config = {
 };
 
 export const navigation = [
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Projets" },
+  { href: "#automatisation", label: "Automatisation" },
   { href: "#process", label: "Processus" },
+  { href: "#sites-web", label: "Sites web" },
+  { href: "#portfolio", label: "Projets" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export const stats = [
-  { value: "10+", label: "Projets réalisés" },
-  { value: "100%", label: "Design sur mesure" },
-  { value: "Responsive", label: "Tous les appareils" },
-  { value: "Performance", label: "Sites rapides et optimisés" },
+  { value: "20 min", label: "Premier appel gratuit" },
+  { value: "100%", label: "Sur mesure" },
+  { value: "48 h", label: "Délai de réponse maximum" },
+  { value: "Belgique", label: "Et partout à distance" },
 ];
 
 export const services = [
@@ -38,17 +39,79 @@ export const services = [
   },
   {
     icon: "refresh-cw",
-    title: "Refonte",
+    title: "Refonte & optimisation",
     description:
-      "Modernisation d'un site existant afin d'améliorer son design, son expérience utilisateur et ses performances.",
-  },
-  {
-    icon: "trending-up",
-    title: "Optimisation",
-    description:
-      "Amélioration des performances, du responsive design, de l'UX et de la conversion.",
+      "Modernisation d'un site existant : design, vitesse, confort sur mobile et prise de contact.",
   },
 ];
+
+export const automation = {
+  intro:
+    "On part d'une seule tâche qui vous prend du temps chaque semaine, et on l'automatise avec les outils que vous utilisez déjà.",
+  useCases: [
+    {
+      icon: "inbox",
+      title: "Demandes entrantes",
+      description:
+        "Les e-mails et formulaires sont triés par sujet et par urgence, avec une réponse prête à relire.",
+    },
+    {
+      icon: "send",
+      title: "Devis et relances",
+      description:
+        "Les brouillons de devis et les messages de relance sont préparés au bon moment.",
+    },
+    {
+      icon: "file-text",
+      title: "Documents et encodage",
+      description:
+        "Les informations d'un document sont reprises dans vos outils, sans copier-coller.",
+    },
+  ],
+  example: [
+    {
+      title: "Réception",
+      description: "Un visiteur remplit le formulaire de votre site.",
+    },
+    {
+      title: "Tri",
+      description: "La demande est résumée et classée selon son urgence.",
+    },
+    {
+      title: "Préparation",
+      description: "Une réponse adaptée est rédigée en brouillon.",
+    },
+    {
+      title: "Validation",
+      description: "Vous relisez, vous corrigez si besoin, vous envoyez.",
+    },
+  ],
+  offers: [
+    {
+      name: "Première automatisation",
+      price: "Dès 500 € HTVA",
+      description:
+        "Une tâche précise et bien délimitée, pour juger du résultat sans gros engagement.",
+    },
+    {
+      name: "Automatisation sur mesure",
+      price: "Dès 1 500 € HTVA",
+      description:
+        "Plusieurs outils reliés entre eux, avec des règles propres à votre activité.",
+    },
+    {
+      name: "Suivi",
+      price: "Sur devis",
+      description:
+        "Surveillance et ajustements après la mise en place. Facultatif.",
+    },
+  ],
+  guarantees: [
+    "Aucun message ne part chez vos clients sans votre validation.",
+    "On définit ensemble quelles données sont utilisées et où elles vont.",
+    "Si une solution plus simple suffit, je vous le dis.",
+  ],
+};
 
 export const pricing = [
   {
@@ -60,7 +123,7 @@ export const pricing = [
       "1 landing page",
       "Design responsive",
       "Design personnalisé",
-      "Intégration React",
+      "Chargement rapide",
       "Optimisation mobile",
       "Formulaire de contact",
       "Livraison rapide",
@@ -76,7 +139,7 @@ export const pricing = [
     features: [
       "Jusqu’à 5 sections/pages",
       "Design UI personnalisé",
-      "Développement React",
+      "Développement sur mesure",
       "Responsive complet",
       "Animations modernes",
       "Optimisation SEO de base",
@@ -97,7 +160,6 @@ export const pricing = [
       "Site entièrement sur mesure",
       "UX/UI avancée",
       "Animations premium",
-      "Développement React",
       "Optimisation performance",
       "SEO technique de base",
       "Intégrations personnalisées",
@@ -142,52 +204,53 @@ export const portfolio = [
 export const process = [
   {
     step: "01",
-    title: "Échange",
-    description: "On échange sur votre activité, vos objectifs et vos besoins.",
+    title: "Appel gratuit",
+    description:
+      "20 minutes pour comprendre votre activité et ce qui vous prend du temps.",
   },
   {
     step: "02",
-    title: "Design",
-    description: "Je crée une direction visuelle adaptée à votre marque.",
+    title: "Proposition",
+    description: "Vous recevez une solution claire, avec un prix et un délai.",
   },
   {
     step: "03",
-    title: "Développement",
+    title: "Réalisation",
     description:
-      "Je transforme le design en une expérience web rapide et responsive.",
+      "Je construis votre automatisation ou votre site, et vous testez avec moi.",
   },
   {
     step: "04",
-    title: "Livraison",
-    description: "Le site est testé, optimisé et mis en ligne.",
+    title: "Mise en route",
+    description: "Tout est vérifié, mis en ligne et expliqué simplement.",
   },
 ];
 
 export const whyMe = [
   {
-    icon: "palette",
-    title: "Design sur mesure",
-    description: "Pas de template générique.",
+    icon: "target",
+    title: "Partir de vos besoins",
+    description: "On commence par la tâche qui vous coûte le plus de temps.",
   },
   {
-    icon: "target",
-    title: "Pensé pour convertir",
-    description: "Chaque section a un objectif.",
+    icon: "palette",
+    title: "Sur mesure",
+    description: "Pas de template générique, ni de solution toute faite.",
   },
   {
     icon: "code",
-    title: "Développement moderne",
-    description: "React et technologies web modernes.",
-  },
-  {
-    icon: "smartphone",
-    title: "Responsive",
-    description: "Une expérience parfaite sur mobile, tablette et desktop.",
+    title: "Solutions fiables",
+    description: "Des outils actuels, testés avant la mise en route.",
   },
   {
     icon: "zap",
-    title: "Performance",
-    description: "Un site rapide et optimisé.",
+    title: "Simple à utiliser",
+    description: "Vous gardez vos habitudes, sans formation compliquée.",
+  },
+  {
+    icon: "smartphone",
+    title: "Un seul interlocuteur",
+    description: "Automatisation et site web, au même endroit.",
   },
   {
     icon: "message-circle",
@@ -210,6 +273,21 @@ export const testimonials = [
 ];
 
 export const faq = [
+  {
+    question: "Combien coûte une automatisation ?",
+    answer:
+      "À partir de 500 € HTVA pour une seule tâche simple, et à partir de 1 500 € HTVA quand plusieurs outils doivent être reliés. Le prix exact est fixé dans un devis après l'appel gratuit.",
+  },
+  {
+    question: "L'IA peut-elle écrire à mes clients sans mon accord ?",
+    answer:
+      "Non. L'IA prépare des brouillons, et c'est vous qui relisez et validez avant tout envoi.",
+  },
+  {
+    question: "Que deviennent mes données ?",
+    answer:
+      "Avant de commencer, on définit ensemble quelles données sont nécessaires, quels services les traitent et lesquelles doivent rester en dehors.",
+  },
   {
     question: "Combien coûte une landing page ?",
     answer:
@@ -244,6 +322,6 @@ export const faq = [
   {
     question: "Comment démarrer un projet ?",
     answer:
-      "Contactez-moi via le formulaire ou par email. Nous échangerons sur votre projet, vos objectifs et je vous proposerai un devis personnalisé.",
+      "Envoyez-moi un e-mail pour fixer un appel gratuit de 20 minutes. On fait le point sur vos besoins, puis je vous envoie un devis personnalisé.",
   },
 ];

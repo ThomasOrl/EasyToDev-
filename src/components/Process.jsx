@@ -11,7 +11,7 @@ export default function Process() {
           viewport={{ once: true }}
           className="section-title mb-12"
         >
-          Un processus simple, du brief à la mise en ligne.
+          Un processus simple, du premier appel à la mise en route.
         </motion.h2>
 
         <div className="grid md:grid-cols-4 gap-8 process-grid">
