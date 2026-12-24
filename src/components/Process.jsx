@@ -1,41 +1,30 @@
 import { motion } from "framer-motion";
 import { process } from "../data/content";
+import { reveal } from "../lib/reveal";
+import SlatView from "./SlatView";
 
 export default function Process() {
   return (
     <section id="process" className="section bg-[#0d0d0d]">
       <div className="container">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-title mb-12"
-        >
+        <motion.h2 {...reveal()} className="section-title max-w-3xl">
           Un processus simple, du premier appel à la mise en route.
         </motion.h2>
 
-        <div className="grid md:grid-cols-4 gap-8 process-grid">
+        <ol className="steps">
           {process.map((step, index) => (
-            <motion.div
-              key={step.step}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="relative process-step"
-            >
-              {index < process.length - 1 && (
-                <div className="process-step__connector" aria-hidden="true" />
-              )}
-
-              <div className="process-step__number">
-                {step.step}
+            <motion.li key={step.step} {...reveal(index * 0.15)} className="steps__item" data-slat-zone>
+              <SlatView scene={step.scene} className="steps__view" />
+              <div>
+                <span className="steps__number" aria-hidden="true">
+                  {step.step}
+                </span>
+                <h3 className="steps__title">{step.title}</h3>
+                <p className="text-[#a1a1a1] text-sm">{step.description}</p>
               </div>
-              <h3 className="text-lg font-medium mb-2">{step.title}</h3>
-              <p className="text-[#a1a1a1] text-sm">{step.description}</p>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

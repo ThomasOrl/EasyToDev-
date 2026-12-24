@@ -23,7 +23,7 @@ export default function Hero() {
             className="text-xl text-[#a1a1a1] max-w-2xl mb-10"
           >
             J'automatise vos tâches répétitives avec l'IA et vos outils
-            actuels. Besoin d'un site ? C'est aussi possible.
+            actuels. Besoin d'un site&nbsp;? C'est aussi possible.
           </motion.p>
 
           <motion.div

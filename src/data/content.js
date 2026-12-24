@@ -26,19 +26,19 @@ export const stats = [
 
 export const services = [
   {
-    icon: "layout",
+    scene: "landing",
     title: "Landing Page",
     description:
       "Création de landing pages modernes destinées à présenter une offre ou générer des prospects.",
   },
   {
-    icon: "monitor",
+    scene: "showcase",
     title: "Site vitrine",
     description:
       "Création de sites professionnels pour présenter une entreprise, une activité ou une marque.",
   },
   {
-    icon: "refresh-cw",
+    scene: "redesign",
     title: "Refonte & optimisation",
     description:
       "Modernisation d'un site existant : design, vitesse, confort sur mobile et prise de contact.",
@@ -50,19 +50,19 @@ export const automation = {
     "On part d'une seule tâche qui vous prend du temps chaque semaine, et on l'automatise avec les outils que vous utilisez déjà.",
   useCases: [
     {
-      icon: "inbox",
+      scene: "inbox",
       title: "Demandes entrantes",
       description:
         "Les e-mails et formulaires sont triés par sujet et par urgence, avec une réponse prête à relire.",
     },
     {
-      icon: "send",
+      scene: "quotes",
       title: "Devis et relances",
       description:
         "Les brouillons de devis et les messages de relance sont préparés au bon moment.",
     },
     {
-      icon: "file-text",
+      scene: "encode",
       title: "Documents et encodage",
       description:
         "Les informations d'un document sont reprises dans vos outils, sans copier-coller.",
@@ -177,7 +177,7 @@ export const portfolio = [
     category: "Site vitrine",
     description:
       "Un site vitrine dédié à la présentation de produits d’entretien pour l’automobile et le nautisme.",
-    image: "/Img-pasyvero-frame.png",
+    image: "/projets/pasyvero.webp",
     url: "https://pasyvero.be",
     tags: ["Automobile", "Nautisme", "Entretien"],
   },
@@ -186,7 +186,7 @@ export const portfolio = [
     category: "Application de suivi sportif",
     description:
       "Une application pour planifier vos séances, suivre vos performances et mesurer votre progression.",
-    image: "/Forgeyourbody.png",
+    image: "/projets/forgeyourbody.webp",
     url: "https://Forgeyourbody.com",
     tags: ["Suivi sportif", "Fitness", "Application web"],
   },
@@ -195,7 +195,7 @@ export const portfolio = [
     category: "Application de suivi de matchs",
     description:
       "Une application pour suivre votre club, consulter ses statistiques et vivre chaque match.",
-    image: "/stativoImage.png",
+    image: "/projets/stativo.webp",
     url: "https://stativo.onrender.com/welcome",
     tags: ["Football", "Stats", "Application web"],
   },
@@ -204,23 +204,27 @@ export const portfolio = [
 export const process = [
   {
     step: "01",
+    scene: "call",
     title: "Appel gratuit",
     description:
       "20 minutes pour comprendre votre activité et ce qui vous prend du temps.",
   },
   {
     step: "02",
+    scene: "plan",
     title: "Proposition",
     description: "Vous recevez une solution claire, avec un prix et un délai.",
   },
   {
     step: "03",
+    scene: "build",
     title: "Réalisation",
     description:
       "Je construis votre automatisation ou votre site, et vous testez avec moi.",
   },
   {
     step: "04",
+    scene: "launch",
     title: "Mise en route",
     description: "Tout est vérifié, mis en ligne et expliqué simplement.",
   },
@@ -228,32 +232,26 @@ export const process = [
 
 export const whyMe = [
   {
-    icon: "target",
     title: "Partir de vos besoins",
     description: "On commence par la tâche qui vous coûte le plus de temps.",
   },
   {
-    icon: "palette",
     title: "Sur mesure",
     description: "Pas de template générique, ni de solution toute faite.",
   },
   {
-    icon: "code",
     title: "Solutions fiables",
     description: "Des outils actuels, testés avant la mise en route.",
   },
   {
-    icon: "zap",
     title: "Simple à utiliser",
     description: "Vous gardez vos habitudes, sans formation compliquée.",
   },
   {
-    icon: "smartphone",
     title: "Un seul interlocuteur",
     description: "Automatisation et site web, au même endroit.",
   },
   {
-    icon: "message-circle",
     title: "Communication",
     description: "Un accompagnement clair pendant tout le projet.",
   },
@@ -274,53 +272,53 @@ export const testimonials = [
 
 export const faq = [
   {
-    question: "Combien coûte une automatisation ?",
+    question: "Combien coûte une automatisation ?",
     answer:
       "À partir de 500 € HTVA pour une seule tâche simple, et à partir de 1 500 € HTVA quand plusieurs outils doivent être reliés. Le prix exact est fixé dans un devis après l'appel gratuit.",
   },
   {
-    question: "L'IA peut-elle écrire à mes clients sans mon accord ?",
+    question: "L'IA peut-elle écrire à mes clients sans mon accord ?",
     answer:
       "Non. L'IA prépare des brouillons, et c'est vous qui relisez et validez avant tout envoi.",
   },
   {
-    question: "Que deviennent mes données ?",
+    question: "Que deviennent mes données ?",
     answer:
       "Avant de commencer, on définit ensemble quelles données sont nécessaires, quels services les traitent et lesquelles doivent rester en dehors.",
   },
   {
-    question: "Combien coûte une landing page ?",
+    question: "Combien coûte une landing page ?",
     answer:
       "Les tarifs commencent à 299€ prix hors TVA pour une landing page simple. Chaque projet étant unique, un devis personnalisé est proposé après discussion de vos besoins.",
   },
   {
-    question: "Combien de temps faut-il pour réaliser un projet ?",
+    question: "Combien de temps faut-il pour réaliser un projet ?",
     answer:
       "Le délai dépend de l’offre choisie : comptez environ une semaine pour une landing page Starter et deux à trois semaines pour un site Pro. Pour un projet Premium, le calendrier est défini selon les besoins et les fonctionnalités prévues.",
   },
   {
-    question: "Est-ce que le design est personnalisé ?",
+    question: "Est-ce que le design est personnalisé ?",
     answer:
       "Oui, absolument. Chaque projet bénéficie d'un design sur mesure, adapté à votre marque et à vos objectifs. Aucun template n'est utilisé.",
   },
   {
-    question: "Est-ce que le site est responsive ?",
+    question: "Est-ce que le site est responsive ?",
     answer:
       "Oui, tous les sites sont entièrement responsive et optimisés pour offrir une expérience parfaite sur mobile, tablette et desktop.",
   },
   {
-    question: "Est-ce que vous vous occupez de la mise en ligne ?",
+    question: "Est-ce que vous vous occupez de la mise en ligne ?",
     answer:
       "Oui. Je prends en charge la mise en ligne, l’hébergement et la maintenance de votre site grâce à un abonnement de 9 € par mois. Vous profitez ainsi d’un site hébergé et suivi tout au long de l’année.",
   },
   {
     question:
-      "Travaillez-vous avec des entreprises partout en France / Belgique ?",
+      "Travaillez-vous avec des entreprises partout en France / Belgique ?",
     answer:
       "Oui, je travaille avec des clients en Belgique, en France et à l'international. Toutes les communications se font à distance via visioconférence.",
   },
   {
-    question: "Comment démarrer un projet ?",
+    question: "Comment démarrer un projet ?",
     answer:
       "Envoyez-moi un e-mail pour fixer un appel gratuit de 20 minutes. On fait le point sur vos besoins, puis je vous envoie un devis personnalisé.",
   },

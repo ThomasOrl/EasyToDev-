@@ -1,55 +1,23 @@
 import { motion } from "framer-motion";
-import {
-  Palette,
-  Target,
-  Code,
-  Smartphone,
-  Zap,
-  MessageCircle,
-} from "lucide-react";
 import { whyMe } from "../data/content";
-
-const icons = {
-  palette: Palette,
-  target: Target,
-  code: Code,
-  smartphone: Smartphone,
-  zap: Zap,
-  "message-circle": MessageCircle,
-};
+import { reveal } from "../lib/reveal";
 
 export default function WhyMe() {
   return (
     <section className="section">
-      <div className="container">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-title mb-12"
-        >
-          Pourquoi travailler avec moi ?
+      <div className="container split">
+        <motion.h2 {...reveal()} className="section-title split__title">
+          Pourquoi travailler avec moi&nbsp;?
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {whyMe.map((item, index) => {
-            const Icon = icons[item.icon];
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="p-6 rounded-2xl bg-[#111] border border-[#222] transition-colors duration-300 hover:border-[#383838]"
-              >
-                <Icon className="w-8 h-8 mb-4 text-white" />
-                <h3 className="text-lg font-medium mb-2">{item.title}</h3>
-                <p className="text-[#a1a1a1] text-sm">{item.description}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+        <ul className="reasons">
+          {whyMe.map((item) => (
+            <motion.li key={item.title} {...reveal()} className="reasons__item">
+              <h3 className="reasons__title">{item.title}</h3>
+              <p className="text-[#a1a1a1]">{item.description}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { CircleCheck, FileText, Inbox, ListFilter } from "lucide-react";
+import { heroBlocks } from "../data/heroBlocks";
 
 // Projection isométrique : x part vers la droite, y vers la gauche, z vers le haut.
 const COS = Math.cos(Math.PI / 6);
@@ -27,12 +28,8 @@ const frontPlane = (x, y, z) => {
 const ACCENT = "#8ab8dc";
 const BLOCK = { w: 104, d: 104, h: 40 };
 
-const blocks = [
-  { label: "Réception", icon: Inbox, cx: -60, cy: 155 },
-  { label: "Tri", icon: ListFilter, cx: -60, cy: -60 },
-  { label: "Préparation", icon: FileText, cx: 135, cy: 205 },
-  { label: "Validation", icon: CircleCheck, cx: 276, cy: 103 },
-];
+const icons = [Inbox, ListFilter, FileText, CircleCheck];
+const blocks = heroBlocks.map((block, i) => ({ ...block, icon: icons[i] }));
 
 const flow = [
   [-60, 155],
@@ -269,6 +266,7 @@ export default function HeroIllustration({ className = "" }) {
         </motion.g>
 
         {/* Ordre de dessin : de l'arrière vers l'avant */}
+        <g className="hero-illustration__blocks">
         {[...blocks]
           .sort((a, b) => a.cx + a.cy - (b.cx + b.cy))
           .map((block) => (
@@ -290,6 +288,7 @@ export default function HeroIllustration({ className = "" }) {
               />
             </motion.g>
           ))}
+        </g>
       </svg>
     </div>
   );

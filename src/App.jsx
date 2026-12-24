@@ -1,6 +1,6 @@
 import { motion, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
+import Flow from "./components/Flow";
 import Stats from "./components/Stats";
 import Services from "./components/Services";
 import Automation from "./components/Automation";
@@ -25,7 +25,7 @@ function App() {
         <Navbar />
 
         <main>
-          <Hero />
+          <Flow />
           <Stats />
           <Automation />
           <Process />

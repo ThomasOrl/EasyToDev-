@@ -8,17 +8,17 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="section">
-      <div className="container max-w-3xl">
+      <div className="container split">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="section-title mb-12"
+          className="section-title split__title"
         >
           FAQ
         </motion.h2>
 
-        <div className="space-y-4">
+        <div className="faq">
           {faq.map((item, index) => (
             <motion.div
               key={item.question}
@@ -26,12 +26,12 @@ export default function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.05 }}
-              className="border border-[#222] rounded-xl overflow-hidden"
+              className="faq__item"
             >
               <button
                 id={`faq-question-${index}`}
                 type="button"
-                className="w-full flex items-center justify-between p-6 text-left"
+                className="faq__question"
                 onClick={() =>
                   setOpenIndex((currentIndex) =>
                     currentIndex === index ? null : index,
@@ -42,9 +42,9 @@ export default function FAQ() {
                   openIndex === index ? `faq-answer-${index}` : undefined
                 }
               >
-                <span className="font-medium">{item.question}</span>
+                <span>{item.question}</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
+                  className={`w-5 h-5 flex-shrink-0 transition-transform duration-500 ${
                     openIndex === index ? 'rotate-180' : ''
                   }`}
                 />
@@ -59,10 +59,10 @@ export default function FAQ() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.6, ease: [0.4, 0, 0.1, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 pb-6 text-[#a1a1a1]">
+                    <div className="pb-7 pr-10 text-[#a1a1a1]">
                       {item.answer}
                     </div>
                   </motion.div>
