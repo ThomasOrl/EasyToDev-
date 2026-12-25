@@ -178,21 +178,70 @@ function showcase({ put, t, hover, time }) {
   }
 }
 
-function redesign({ put, t, time }) {
+// Refonte : un site plus complet que la landing page, et sa version mobile à côté.
+const SITE = { x: -11, z: -11, w: 106, d: 144 };
+const PHONE = { x: 70, z: 9, w: 38, d: 68 };
+const REDESIGN = [
+  // En-tête : logo et menu
+  { x: -37, z: -59, w: 16, d: 7, glow: 0.3 },
+  { x: 13, z: -59, w: 64, d: 7 },
+  // Accueil : trois lignes de texte et une image
+  { x: -23, z: -45, w: 44, d: 6 },
+  { x: -23, z: -35, w: 44, d: 6 },
+  { x: -32, z: -25, w: 26, d: 6 },
+  { x: 24, z: -35, w: 42, d: 27, glow: 0.3 },
+  // Quatre cartes
+  { x: -34.5, z: -6, w: 21, d: 20 },
+  { x: -11.5, z: -6, w: 21, d: 20 },
+  { x: 11.5, z: -6, w: 21, d: 20 },
+  { x: 34.5, z: -6, w: 21, d: 20 },
+  // Vitesse : un graphique qui monte, et deux encarts
+  { x: -16, z: 25, w: 58, d: 30 },
+  { x: 30, z: 16.5, w: 30, d: 13 },
+  { x: 30, z: 33.5, w: 30, d: 13 },
+  // Prise de contact
+  { x: 0, z: 54, w: 50, d: 13, glow: 0.85 },
+];
+const MOBILE = [
+  { x: 0, z: -27, w: 28, d: 5 },
+  { x: 0, z: -12, w: 28, d: 18, glow: 0.3 },
+  { x: -7.5, z: 6, w: 13, d: 12 },
+  { x: 7.5, z: 6, w: 13, d: 12 },
+  { x: 0, z: 23, w: 28, d: 9, glow: 0.85 },
+];
+const BARS = [6, 10, 9, 16, 24];
+
+function redesign({ put, t, hover, time }) {
   const base = smooth(t * 2.4);
-  put(0, 3, 0, 102 * base, 5, 142 * base);
-  PAGE.forEach((part, i) => {
-    const p = stagger((t - 0.3) / 0.7, i, 6, 0.45);
+  put(SITE.x, 3, SITE.z, SITE.w * base, 5, SITE.d * base);
+
+  // Les éléments arrivent en désordre, puis chacun trouve sa place.
+  REDESIGN.forEach((part, i) => {
+    const p = stagger((t - 0.2) / 0.65, i, REDESIGN.length, 0.45);
     const mess = 1 - p;
     put(
-      part.x + spread(i + 4, 44) * mess,
-      9 + i * 9 * mess + Math.sin(p * Math.PI) * 16 + Math.sin(time * 0.8 - i) * 1,
-      part.z + spread(i + 14, 34) * mess,
+      SITE.x + part.x + spread(i + 4, 32) * mess,
+      8 + hover * 4 + (i % 7) * 8 * mess + Math.sin(p * Math.PI) * 14 + Math.sin(time * 0.8 - i * 0.5) * 0.6,
+      SITE.z + part.z + spread(i + 14, 40) * mess,
       part.w * base,
-      5,
+      4,
       part.d * base,
-      { turn: spread(i + 24, 1.1) * mess, glow: part.accent ? 0.2 + p * 0.65 : p * 0.14 },
+      { turn: spread(i + 24, 1.1) * mess, glow: part.glow ? part.glow * (0.25 + p * 0.75) : p * 0.08 },
     );
+  });
+
+  BARS.forEach((height, i) => {
+    const p = stagger((t - 0.62) / 0.38, i, BARS.length, 0.5);
+    const h = height * p * (1 + hover * 0.35 + Math.sin(time * 0.9 - i * 0.7) * 0.06);
+    put(SITE.x - 38 + i * 11, 10.5 + hover * 4 + h / 2, SITE.z + 25, 5.5 * smooth(p * 3), h, 12 * smooth(p * 3), { glow: 0.1 + i * 0.1 });
+  });
+
+  const phone = smooth((t - 0.45) / 0.4);
+  const y = 3 + (1 - phone) * 60 + hover * 5;
+  put(PHONE.x, y, PHONE.z, PHONE.w * phone, 5, PHONE.d * phone);
+  MOBILE.forEach((part, i) => {
+    const p = stagger((t - 0.62) / 0.38, i, MOBILE.length, 0.5);
+    put(PHONE.x + part.x, y + 6 + (1 - p) * 40, PHONE.z + part.z, part.w * p, 4, part.d * p, { glow: part.glow ?? 0.08 });
   });
 }
 
@@ -241,9 +290,9 @@ export const scenes = {
   launch: { pose: launch, height: 210, width: 210, y: 34 },
   landing: { pose: landing, height: 210, width: 230, y: 20 },
   showcase: { pose: showcase, height: 210, width: 250, y: 34 },
-  redesign: { pose: redesign, height: 210, width: 230, y: 20 },
-  offer1: { pose: offer(2), height: 170, width: 200, y: 38 },
-  offer2: { pose: offer(5), height: 170, width: 200, y: 38 },
-  offer3: { pose: offer(9), height: 170, width: 200, y: 38 },
-  tower: { pose: tower, height: 330, width: 260, y: 0, floor: false },
+  redesign: { pose: redesign, height: 190, width: 210, y: 16 },
+  offer1: { pose: offer(2), height: 206, width: 224, y: 32 },
+  offer2: { pose: offer(5), height: 206, width: 224, y: 32 },
+  offer3: { pose: offer(9), height: 206, width: 224, y: 32 },
+  tower: { pose: tower, height: 330, width: 260, y: 0, floor: false, light: 0.44 },
 };

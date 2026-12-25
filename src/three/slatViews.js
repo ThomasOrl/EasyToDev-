@@ -1,24 +1,21 @@
 import {
-  AmbientLight,
   CanvasTexture,
-  DirectionalLight,
   DynamicDrawUsage,
   Euler,
-  HemisphereLight,
   InstancedBufferAttribute,
   InstancedMesh,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
   OrthographicCamera,
-  PCFShadowMap,
   PlaneGeometry,
   Quaternion,
   Scene,
   Vector3,
   WebGLRenderer,
 } from "three";
-import { clamp, slatGeometry, slatMaterial } from "./slats";
+import { createGlass } from "./glass";
+import { clamp, slatGeometry } from "./slats";
 import { scenes } from "./slatScenes";
 
 /*
@@ -60,31 +57,20 @@ function createEngine() {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(1);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
   const buffer = { w: 0, h: 0 };
 
   const scene = new Scene();
-  const key = new DirectionalLight("#ffffff", 2.1);
-  key.position.set(120, 300, 40);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.normalBias = 0.6;
-  key.shadow.radius = 4;
-  Object.assign(key.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, near: 1, far: 800 });
-  const blue = new DirectionalLight("#b9cfe2", 2.2);
-  blue.position.set(-70, 25, 100);
-  scene.add(new AmbientLight("#ffffff", 0.5), new HemisphereLight("#ffffff", "#5f7f99", 0.6), key, blue);
+  const glass = createGlass({ refraction: 0.045 });
+  glass.uniforms.uRange.value.set(1080, 1380);
 
   const makeMesh = (hollow) => {
     const geometry = slatGeometry(hollow);
     const glow = new InstancedBufferAttribute(new Float32Array(MAX_SLATS), 1);
     glow.setUsage(DynamicDrawUsage);
     geometry.setAttribute("aGlow", glow);
-    const mesh = new InstancedMesh(geometry, slatMaterial(), MAX_SLATS);
+    const mesh = new InstancedMesh(geometry, glass.material, MAX_SLATS);
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     mesh.frustumCulled = false;
-    mesh.castShadow = mesh.receiveShadow = true;
     scene.add(mesh);
     return { mesh, glow };
   };
@@ -113,7 +99,7 @@ function createEngine() {
   const put = (x, y, z, w, h, d, { turn = 0, tilt = 0, glow = 0, frame = false } = {}) => {
     const target = frame ? hollow : solid;
     const n = target.mesh.count;
-    if (n >= MAX_SLATS || w < 0.5 || d < 0.5) return;
+    if (n >= MAX_SLATS || w < 3 || d < 3) return;
     position.set(x, y, z);
     scale.set(w, h, d);
     quaternion.setFromEuler(euler.set(tilt, turn, 0, "YXZ"));
@@ -147,6 +133,7 @@ function createEngine() {
       glow.needsUpdate = true;
     });
     floor.visible = definition.floor !== false;
+    glass.uniforms.uLight.value = definition.light ?? 0.8;
 
     // La scène garde toujours toute sa largeur, même dans une vue étroite.
     const height = Math.max(definition.height, (definition.width * h) / w);
@@ -161,7 +148,7 @@ function createEngine() {
     renderer.setViewport(0, 0, w, h);
     renderer.setScissor(0, 0, w, h);
     renderer.setScissorTest(true);
-    renderer.render(scene, camera);
+    glass.render(renderer, scene, camera, w, h, [solid.mesh, hollow.mesh]);
     view.context.clearRect(0, 0, w, h);
     view.context.drawImage(renderer.domElement, 0, buffer.h - h, w, h, 0, 0, w, h);
   };

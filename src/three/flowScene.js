@@ -1,29 +1,24 @@
 import {
-  AmbientLight,
   CanvasTexture,
-  Color,
-  DirectionalLight,
   DynamicDrawUsage,
   Euler,
-  Fog,
   Group,
-  HemisphereLight,
   InstancedBufferAttribute,
   InstancedMesh,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   PerspectiveCamera,
   PlaneGeometry,
-  PointLight,
   Quaternion,
   Scene,
   SRGBColorSpace,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
-import { ACCENT, SLAT, clamp, lerp, slatGeometry, slatMaterial, smooth } from "./slats";
+import { createGlass } from "./glass";
+import { ACCENT, clamp, lerp, slatGeometry, smooth } from "./slats";
 
 /*
  * Scène 3D pilotée par le défilement.
@@ -35,14 +30,12 @@ import { ACCENT, SLAT, clamp, lerp, slatGeometry, slatMaterial, smooth } from ".
  * les blocs tombent exactement sur ceux de l'illustration SVG du hero.
  */
 
-const BG = "#0a0a0a";
-
 const BLOCK = { size: 104, height: 40, cap: 3 };
-const RINGS = 24; // lamelles par bloc
+const RINGS = 12; // lamelles par bloc
 const SLOTS = RINGS + 1; // + le tiroir, au milieu
-const SPACING = 7;
+const SPACING = 13.5;
 const COLUMN_SIZE = 150;
-const TWIST = (3.4 * Math.PI) / 180;
+const TWIST = (6.6 * Math.PI) / 180;
 const AXIS = { x: 72.9, z: -7.9 };
 const FIRST_Y = 20;
 const SEGMENT = SLOTS * SPACING;
@@ -81,11 +74,10 @@ function drawTexture(width, height, scale, draw) {
 
 const topTexture = (icon) =>
   drawTexture(104, 104, 5, (ctx) => {
-    ctx.fillStyle = "#1a1a1a";
-    ctx.fillRect(0, 0, 104, 104);
-    ctx.strokeStyle = "rgba(255,255,255,0.3)";
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(0.6, 0.6, 102.8, 102.8);
+    ctx.fillStyle = "rgba(10,12,14,0.5)";
+    ctx.beginPath();
+    ctx.roundRect(3, 3, 98, 98, 6);
+    ctx.fill();
     ctx.strokeStyle = "rgba(255,255,255,0.14)";
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
@@ -102,14 +94,9 @@ const topTexture = (icon) =>
 
 const frontTexture = (label, font) =>
   drawTexture(104, 40, 6, (ctx) => {
-    const gradient = ctx.createLinearGradient(0, 0, 57, 0);
-    gradient.addColorStop(0, "rgba(138,184,220,0.38)");
-    gradient.addColorStop(1, "rgba(138,184,220,0)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 57, 40);
-    ctx.fillStyle = "#c9c9c9";
+    ctx.fillStyle = "#e4e8ec";
     ctx.font = `500 11px ${font}`;
-    ctx.fillText(label, 10, 24);
+    ctx.fillText(label, 13, 24);
   });
 
 const sideTexture = () =>
@@ -129,19 +116,9 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
   stage.appendChild(canvas);
 
   const scene = new Scene();
-  const fog = new Fog(BG, 1e5, 2e5);
-  scene.fog = fog;
   const camera = new PerspectiveCamera(6, 1, 1, 10000);
 
-  // Lumières : blanc doux au-dessus, bleu de la page sur la gauche.
-  const ambient = new AmbientLight("#ffffff", 0.5);
-  const sky = new HemisphereLight("#ffffff", "#5f7f99", 0.6);
-  const key = new DirectionalLight("#ffffff", 1);
-  key.position.set(0.5, 1, 0.1);
-  const blue = new DirectionalLight("#b9cfe2", 1);
-  blue.position.set(-0.7, 0.25, 1);
-  const tunnel = new PointLight("#f1f4f7", 0, 0, 0);
-  scene.add(ambient, sky, key, blue, tunnel);
+  const glass = createGlass();
 
   // Lamelles
   const count = RINGS * 4;
@@ -149,10 +126,7 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
   const glow = new InstancedBufferAttribute(new Float32Array(count), 1);
   glow.setUsage(DynamicDrawUsage);
   ringGeometry.setAttribute("aGlow", glow);
-  const ringMaterial = slatMaterial();
-  const dayColor = ringMaterial.color.clone();
-  const tunnelColor = new Color("#070809");
-  const rings = new InstancedMesh(ringGeometry, ringMaterial, count);
+  const rings = new InstancedMesh(ringGeometry, glass.material, count);
   rings.instanceMatrix.setUsage(DynamicDrawUsage);
   rings.frustumCulled = false;
   scene.add(rings);
@@ -164,8 +138,8 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
   const dots = sideTexture();
   const caps = blocks.map((block, i) => {
     const group = new Group();
-    const plate = new Mesh(plateGeometry, new MeshStandardMaterial(SLAT));
-    const face = new Mesh(planeGeometry, new MeshBasicMaterial({ map: topTexture(ICONS[i]), fog: false }));
+    const plate = new Mesh(plateGeometry, glass.material);
+    const face = new Mesh(planeGeometry, new MeshBasicMaterial({ map: topTexture(ICONS[i]), transparent: true, depthWrite: false }));
     face.rotation.x = -Math.PI / 2;
     face.position.y = 0.52;
     face.scale.setScalar(0.99);
@@ -184,12 +158,17 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
     return {
       group,
       plate,
+      face,
       overlays: [
         overlay(frontTexture(block.label, font), 0, 0, half),
         overlay(dots, Math.PI / 2, half, 0),
       ],
     };
   });
+
+  const glassMeshes = [rings, ...caps.map((cap) => cap.plate)];
+  const printed = caps.flatMap((cap) => [cap.face, ...cap.overlays]);
+  const pixels = new Vector2();
 
   // ---- Mesures de la page ----
   const size = { w: 1, h: 1 };
@@ -302,17 +281,17 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
     camera.setViewOffset(size.w, size.h, -ox, -oy, size.w, size.h);
 
     // --- Lumière ---
-    // Dans le tunnel, les lamelles deviennent presque noires.
-    ringMaterial.roughness = lerp(SLAT.roughness, 0.72, smooth(dive / 0.35));
-    ringMaterial.color.lerpColors(dayColor, tunnelColor, smooth(dive / 0.35));
-    ambient.intensity = lerp(0.35, 0.5, settle) * (1 - swing * 0.5);
-    key.intensity = lerp(0.9, 2.1, settle) * (1 - swing * 0.7);
-    blue.intensity = lerp(0.8, 2.6, settle) * (1 - swing * 0.6);
-    tunnel.position.copy(camera.position);
-    tunnel.intensity = swing * 0.65;
-    fog.near = lerp(1e5, 120, smooth((dive - 0.3) / 0.2));
-    fog.far = lerp(2e5, 760, smooth((dive - 0.3) / 0.2));
-    if (dive < 0.3) fog.near = fog.far = 1e6;
+    const { uLight, uFog, uRange, uRefraction, uSolid, uFade } = glass.uniforms;
+    // Au départ, les fils de l'illustration ne doivent pas traverser les blocs.
+    uSolid.value = 1 - smooth(morph / 0.5);
+    uLight.value = lerp(lerp(0.55, 0.9, settle), 0.62, swing);
+    // À la sortie, le tunnel fond dans le noir avant que la scène ne défile.
+    uFade.value = 1 - smooth((dive - 0.62) / 0.24);
+    uRefraction.value = lerp(0.02, 0.055, settle);
+    if (dive < 0.3) uFog.value.set(1e6, 2e6);
+    else uFog.value.set(lerp(900, 160, smooth((dive - 0.3) / 0.2)), lerp(2400, 760, smooth((dive - 0.3) / 0.2)));
+    // Profondeur sur laquelle le verre absorbe ce qui est derrière lui.
+    uRange.value.set(Math.max(0, distance - 110), distance + lerp(170, 420, swing));
 
     // --- Lamelles ---
     let n = 0;
@@ -389,7 +368,8 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
       });
     });
 
-    renderer.render(scene, camera);
+    renderer.getDrawingBufferSize(pixels);
+    glass.render(renderer, scene, camera, pixels.x, pixels.y, glassMeshes, printed);
     onFrame({
       step: Math.round(place),
       text: smooth((morph - 0.72) / 0.24) * (1 - smooth(dive / 0.16)),
@@ -454,6 +434,7 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
       object.material?.map?.dispose();
       object.material?.dispose();
     });
+    glass.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();

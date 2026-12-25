@@ -2,26 +2,27 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Clock3 } from "lucide-react";
 import { pricing } from "../data/content";
+import { reveal } from "../lib/reveal";
 import SlatView from "./SlatView";
 
-function PricingCard({ plan, index, isOpen, onOpen, onClose }) {
-  const cardRef = useRef(null);
+function Plan({ plan, index, isOpen, onOpen, onClose }) {
+  const planRef = useRef(null);
   const detailsRef = useRef(null);
   const detailsId = `pricing-details-${index}`;
 
-  // Hauteur réelle du détail : le fond et le contenu s'animent ensemble dessus.
+  // Hauteur réelle du détail : la colonne et le cadre s'animent ensemble dessus.
   useLayoutEffect(() => {
-    const card = cardRef.current;
+    const column = planRef.current;
     const details = detailsRef.current;
     if (!isOpen) {
-      card.style.setProperty("--open-height", "0px");
+      column.style.setProperty("--open-height", "0px");
       return;
     }
     const measure = () => {
       const height = `${details.offsetHeight}px`;
-      card.style.setProperty("--open-height", height);
-      // La grille réserve la même place : la suite de la page descend d'autant.
-      card
+      column.style.setProperty("--open-height", height);
+      // Le cadre réserve la même place : la suite de la page descend d'autant.
+      column
         .closest(".pricing-grid")
         .style.setProperty("--grid-open-height", height);
     };
@@ -32,97 +33,92 @@ function PricingCard({ plan, index, isOpen, onOpen, onClose }) {
   }, [isOpen]);
 
   return (
-    <div className="pricing-item" data-slat-zone>
-      <SlatView scene={`offer${index + 1}`} className="pricing-item__view" />
-      <motion.div
-        ref={cardRef}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 }}
-        className={`pricing-card${plan.recommended ? " pricing-card--recommended" : ""}${isOpen ? " pricing-card--open" : ""}`}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") onOpen();
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse") onClose();
-        }}
-        onFocus={(event) => {
-          if (event.target.matches("a:focus-visible")) onOpen();
-        }}
-        onBlur={(event) => {
-          if (
-            event.relatedTarget &&
-            !event.currentTarget.contains(event.relatedTarget)
-          )
-            onClose();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") onClose();
-        }}
-      >
-        <div className="pricing-card__surface" aria-hidden="true" />
+    <motion.div
+      ref={planRef}
+      {...reveal(index * 0.12)}
+      className={`pricing-plan${plan.recommended ? " pricing-plan--recommended" : ""}${isOpen ? " pricing-plan--open" : ""}`}
+      data-slat-zone
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") onOpen();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") onClose();
+      }}
+      onFocus={(event) => {
+        if (event.target.matches("a:focus-visible")) onOpen();
+      }}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <SlatView scene={`offer${index + 1}`} className="pricing-plan__view" />
+
+      <div className="pricing-plan__head">
+        <h3 className="pricing-plan__name">{plan.name}</h3>
         {plan.badge && (
-          <span className="pricing-card__badge">{plan.badge}</span>
+          <span className="pricing-plan__badge">{plan.badge}</span>
         )}
+      </div>
+      <p className="pricing-plan__price">
+        <span>{plan.price.toLocaleString("fr-BE")}</span>
+        <span className="pricing-plan__currency">€</span>
+        <span className="pricing-plan__tax">HTVA</span>
+      </p>
+      <p className="pricing-plan__description">{plan.description}</p>
+      <a
+        href="#contact"
+        className={`btn pricing-plan__cta ${
+          plan.recommended ? "btn-primary" : "btn-secondary"
+        }`}
+      >
+        {plan.cta}
+        <ArrowRight size={16} />
+      </a>
 
-        <div className="pricing-card__header">
-          <h3 className="pricing-card__name">{plan.name}</h3>
-          <div className="pricing-card__price">
-            <span>{plan.price}</span>
-            <span className="pricing-card__currency">€</span>
-            <span className="pricing-card__tax">/ HTVA</span>
-          </div>
+      {/* Écrans tactiles uniquement : pas de survol possible */}
+      <button
+        type="button"
+        className="pricing-plan__toggle"
+        aria-expanded={isOpen}
+        aria-controls={detailsId}
+        onClick={isOpen ? onClose : onOpen}
+      >
+        Voir le détail
+        <span className="sr-only"> de l’offre {plan.name}</span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+
+      <div id={detailsId} className="pricing-plan__drawer">
+        <div ref={detailsRef} className="pricing-plan__details">
+          <ul>
+            {plan.features.map((feature, i) => (
+              <li
+                key={feature}
+                style={{ "--i": i }}
+                className="pricing-plan__line"
+              >
+                <Check size={16} />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <p
+            className="pricing-plan__line pricing-plan__line--delivery"
+            style={{ "--i": plan.features.length }}
+          >
+            <Clock3 size={16} />
+            {plan.delivery}
+          </p>
         </div>
-        <p className="pricing-card__description">{plan.description}</p>
-        <a
-          href="#contact"
-          className={`btn pricing-card__cta ${
-            plan.recommended ? "btn-primary" : "btn-secondary"
-          }`}
-        >
-          {plan.cta}
-          <ArrowRight size={16} />
-        </a>
-
-        {/* Écrans tactiles uniquement : pas de survol possible */}
-        <button
-          type="button"
-          className="pricing-card__toggle"
-          aria-expanded={isOpen}
-          aria-controls={detailsId}
-          onClick={isOpen ? onClose : onOpen}
-        >
-          Voir le détail
-          <span className="sr-only"> de l’offre {plan.name}</span>
-          <ChevronDown size={16} aria-hidden="true" />
-        </button>
-
-        <div id={detailsId} className="pricing-card__drawer">
-          <div ref={detailsRef} className="pricing-card__details">
-            <ul className="pricing-card__features">
-              {plan.features.map((feature, i) => (
-                <li
-                  key={feature}
-                  style={{ "--i": i }}
-                  className="pricing-card__line flex items-start gap-3 text-sm"
-                >
-                  <Check className="pricing-card__check flex-shrink-0" />
-                  <span className="text-[#a1a1a1]">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <div
-              className="pricing-card__delivery pricing-card__line"
-              style={{ "--i": plan.features.length }}
-            >
-              <Clock3 size={16} />
-              <p>{plan.delivery}</p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -138,20 +134,15 @@ export default function Pricing() {
   return (
     <section className="section pricing-section">
       <div className="container">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-title mb-4"
-        >
+        <motion.h2 {...reveal()} className="section-title">
           Sites web : des offres simples et transparentes.
         </motion.h2>
         <div
           ref={gridRef}
-          className="grid md:grid-cols-3 gap-6 mt-12 pricing-grid"
+          className={`pricing-grid${openPlan ? " pricing-grid--open" : ""}`}
         >
           {pricing.map((plan, index) => (
-            <PricingCard
+            <Plan
               key={plan.name}
               plan={plan}
               index={index}
@@ -166,7 +157,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <p className="text-center text-[#888] text-sm mt-8">
+        <p className="pricing-note">
           Chaque projet étant différent, un devis personnalisé peut être proposé
           après discussion.
         </p>
