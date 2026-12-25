@@ -1,4 +1,4 @@
-import { motion, MotionConfig } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Flow from "./components/Flow";
 import Stats from "./components/Stats";
@@ -16,12 +16,7 @@ import Footer from "./components/Footer";
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="app"
-      >
+      <div className="app">
         <Navbar />
 
         <main>
@@ -39,7 +34,7 @@ function App() {
         </main>
 
         <Footer />
-      </motion.div>
+      </div>
     </MotionConfig>
   );
 }

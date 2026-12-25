@@ -1,12 +1,13 @@
 import { useRef } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { Star } from "lucide-react";
 import { testimonials } from "../data/content";
+import { useStillMotion } from "../hooks/useStillMotion";
 
 // Les mots s'éclairent au rythme du défilement.
 function Quote({ children }) {
   const ref = useRef(null);
-  const still = useReducedMotion();
+  const still = useStillMotion();
   const words = children.split(" ");
   const { scrollYProgress } = useScroll({
     target: ref,

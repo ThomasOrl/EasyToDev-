@@ -26,10 +26,8 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      <header
+        className={`nav-enter fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-[#222]' : 'bg-transparent'
         }`}
       >
@@ -67,7 +65,7 @@ export default function Navbar() {
             {mobileOpen ? <X /> : <Menu />}
           </button>
         </nav>
-      </motion.header>
+      </header>
 
       {mobileOpen && (
         <motion.nav

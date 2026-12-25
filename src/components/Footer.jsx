@@ -58,7 +58,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-8 border-t border-[#222] text-center text-sm text-[#888]">
-          &copy; {new Date().getFullYear()} {config.name}. Tous droits réservés.
+          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+          {config.name}. Tous droits réservés.
         </div>
       </div>
     </footer>

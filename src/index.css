@@ -76,6 +76,7 @@ img {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
@@ -199,6 +200,32 @@ img {
   overflow: hidden;
   overflow: clip; /* garde position: sticky utilisable, contrairement à hidden */
   isolation: isolate;
+}
+
+/* Entrée du haut de page. En CSS, pour ne pas attendre le JavaScript. */
+@keyframes enter {
+  from {
+    opacity: var(--from, 0);
+    transform: translateY(var(--rise, 30px));
+  }
+}
+
+@keyframes nav-enter {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.enter {
+  animation: enter 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
+}
+
+.enter--title {
+  --from: 1;
+}
+
+.nav-enter {
+  animation: nav-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Hero : texte + illustration isométrique */

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { automation } from "../data/content";
 import Hero from "./Hero";
 import { heroBlocks } from "../data/heroBlocks";
+import { whenIdle } from "../lib/whenIdle";
 
 // Animation 3D seulement si l'appareil la supporte et si le visiteur
 // n'a pas demandé à réduire les animations.
@@ -12,6 +13,11 @@ function canAnimate() {
   gl?.getExtension("WEBGL_lose_context")?.loseContext();
   return Boolean(gl);
 }
+
+// Vérifié une seule fois. La page pré-rendue suppose que oui, le cas courant.
+let supported;
+const isSupported = () => (supported ??= canAnimate());
+const neverChanges = () => () => {};
 
 const title = "Exemple : une demande arrive depuis votre site";
 
@@ -37,7 +43,9 @@ function StaticExample() {
 }
 
 export default function Flow() {
-  const [animated, setAnimated] = useState(canAnimate);
+  const [failed, setFailed] = useState(false);
+  const animated =
+    useSyncExternalStore(neverChanges, isSupported, () => true) && !failed;
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState(0);
   const rootRef = useRef(null);
@@ -50,30 +58,34 @@ export default function Flow() {
     let cancelled = false;
     let dispose;
 
-    import("../three/flowScene")
-      .then(({ createFlowScene }) => {
-        if (cancelled) return;
-        dispose = createFlowScene({
-          stage: stageRef.current,
-          root: rootRef.current,
-          story: storyRef.current,
-          anchor: rootRef.current.querySelector(".hero-illustration svg"),
-          blocks: heroBlocks,
-          onReady: () => setReady(true),
-          onFrame: ({ step: nextStep, text, decor, floor }) => {
-            setStep(nextStep);
-            textRef.current.style.opacity = text;
-            rootRef.current.style.setProperty("--flow-decor", decor);
-            stageRef.current.style.setProperty("--flow-floor", floor);
-          },
+    // L'illustration dessinée suffit au début : la 3D se charge ensuite.
+    const cancel = whenIdle(() => {
+      import("../three/flowScene")
+        .then(({ createFlowScene }) => {
+          if (cancelled) return;
+          dispose = createFlowScene({
+            stage: stageRef.current,
+            root: rootRef.current,
+            story: storyRef.current,
+            anchor: rootRef.current.querySelector(".hero-illustration svg"),
+            blocks: heroBlocks,
+            onReady: () => setReady(true),
+            onFrame: ({ step: nextStep, text, decor, floor }) => {
+              setStep(nextStep);
+              textRef.current.style.opacity = text;
+              rootRef.current.style.setProperty("--flow-decor", decor);
+              stageRef.current.style.setProperty("--flow-floor", floor);
+            },
+          });
+        })
+        .catch(() => {
+          if (!cancelled) setFailed(true);
         });
-      })
-      .catch(() => {
-        if (!cancelled) setAnimated(false);
-      });
+    });
 
     return () => {
       cancelled = true;
+      cancel();
       dispose?.();
     };
   }, [animated]);

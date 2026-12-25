@@ -1,6 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { CircleCheck, FileText, Inbox, ListFilter } from "lucide-react";
 import { heroBlocks } from "../data/heroBlocks";
+import { useStillMotion } from "../hooks/useStillMotion";
 
 // Projection isométrique : x part vers la droite, y vers la gauche, z vers le haut.
 const COS = Math.cos(Math.PI / 6);
@@ -181,7 +181,7 @@ function Panel() {
 }
 
 export default function HeroIllustration({ className = "" }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const flowPath = pathFrom(flow);
 
   const gridLines = [];
@@ -247,36 +247,30 @@ export default function HeroIllustration({ className = "" }) {
         </path>
 
         {smallCubes.map(({ cx, cy }, index) => (
-          <motion.g
+          <g
             key={`${cx}-${cy}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
+            className="enter"
+            style={{ "--delay": `${300 + index * 100}ms`, "--rise": "0px" }}
           >
             <Block x={cx - 18} y={cy - 18} w={36} d={36} h={20} accent={false} />
-          </motion.g>
+          </g>
         ))}
 
-        <motion.g
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-        >
+        <g className="enter" style={{ "--delay": "700ms", "--rise": "12px" }}>
           <Panel />
-        </motion.g>
+        </g>
 
         {/* Ordre de dessin : de l'arrière vers l'avant */}
         <g className="hero-illustration__blocks">
         {[...blocks]
           .sort((a, b) => a.cx + a.cy - (b.cx + b.cy))
           .map((block) => (
-            <motion.g
+            <g
               key={block.label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.4 + blocks.indexOf(block) * 0.12,
+              className="enter"
+              style={{
+                "--delay": `${200 + blocks.indexOf(block) * 120}ms`,
+                "--rise": "12px",
               }}
             >
               <Block
@@ -286,7 +280,7 @@ export default function HeroIllustration({ className = "" }) {
                 label={block.label}
                 Icon={block.icon}
               />
-            </motion.g>
+            </g>
           ))}
         </g>
       </svg>

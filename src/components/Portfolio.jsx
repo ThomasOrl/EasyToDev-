@@ -2,12 +2,12 @@ import { useRef } from "react";
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "../data/content";
+import { useStillMotion } from "../hooks/useStillMotion";
 import { reveal } from "../lib/reveal";
 
 const LAYERS = [1, 2, 3, 4];
@@ -15,7 +15,7 @@ const LAYERS = [1, 2, 3, 4];
 // Le site arrive couché en isométrique, puis se redresse au fil du défilement.
 function Project({ project }) {
   const ref = useRef(null);
-  const still = useReducedMotion();
+  const still = useStillMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.95", "center 0.52"],

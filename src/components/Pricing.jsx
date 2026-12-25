@@ -1,9 +1,13 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Clock3 } from "lucide-react";
 import { pricing } from "../data/content";
 import { reveal } from "../lib/reveal";
 import SlatView from "./SlatView";
+
+// 1099 → 1 099, avec une espace fine insécable.
+const formatPrice = (price) =>
+  String(price).replace(/\B(?=(\d{3})+$)/g, "\u202f");
 
 function Plan({ plan, index, isOpen, onOpen, onClose }) {
   const planRef = useRef(null);
@@ -11,7 +15,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
   const detailsId = `pricing-details-${index}`;
 
   // Hauteur réelle du détail : la colonne et le cadre s'animent ensemble dessus.
-  useLayoutEffect(() => {
+  useEffect(() => {
     const column = planRef.current;
     const details = detailsRef.current;
     if (!isOpen) {
@@ -67,7 +71,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
         )}
       </div>
       <p className="pricing-plan__price">
-        <span>{plan.price.toLocaleString("fr-BE")}</span>
+        <span>{formatPrice(plan.price)}</span>
         <span className="pricing-plan__currency">€</span>
         <span className="pricing-plan__tax">HTVA</span>
       </p>
@@ -126,7 +130,7 @@ export default function Pricing() {
   const [openPlan, setOpenPlan] = useState(null);
   const gridRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!openPlan)
       gridRef.current.style.setProperty("--grid-open-height", "0px");
   }, [openPlan]);

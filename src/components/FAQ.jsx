@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { faq } from '../data/content'
 
@@ -38,9 +38,7 @@ export default function FAQ() {
                   )
                 }
                 aria-expanded={openIndex === index}
-                aria-controls={
-                  openIndex === index ? `faq-answer-${index}` : undefined
-                }
+                aria-controls={`faq-answer-${index}`}
               >
                 <span>{item.question}</span>
                 <ChevronDown
@@ -50,24 +48,23 @@ export default function FAQ() {
                 />
               </button>
 
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    id={`faq-answer-${index}`}
-                    role="region"
-                    aria-labelledby={`faq-question-${index}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.6, ease: [0.4, 0, 0.1, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pb-7 pr-10 text-[#a1a1a1]">
-                      {item.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Toujours présente dans la page, pour être lue par Google */}
+              <motion.div
+                id={`faq-answer-${index}`}
+                role="region"
+                aria-labelledby={`faq-question-${index}`}
+                inert={openIndex === index ? undefined : ''}
+                initial={false}
+                animate={
+                  openIndex === index
+                    ? { height: 'auto', opacity: 1 }
+                    : { height: 0, opacity: 0 }
+                }
+                transition={{ duration: 0.6, ease: [0.4, 0, 0.1, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="pb-7 pr-10 text-[#a1a1a1]">{item.answer}</div>
+              </motion.div>
             </motion.div>
           ))}
         </div>
