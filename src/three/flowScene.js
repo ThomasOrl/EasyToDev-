@@ -372,7 +372,9 @@ export function createFlowScene({ stage, root, story, anchor, blocks, onReady, o
     glass.render(renderer, scene, camera, pixels.x, pixels.y, glassMeshes, printed);
     onFrame({
       step: Math.round(place),
-      text: smooth((morph - 0.72) / 0.24) * (1 - smooth(dive / 0.16)),
+      // Le texte apparaît dès qu'il entre par le bas de l'écran, au rythme exact
+      // du défilement : la page n'est jamais vide quand le hero s'en va.
+      text: smooth((readTimeline() - 0.22) / 0.3) * (1 - smooth(dive / 0.16)),
       decor: 1 - smooth(morph / 0.45),
       // Sur mobile, le bas de la colonne s'efface derrière le texte.
       floor: 1 - smooth((morph - 0.5) / 0.3) * (1 - smooth(dive / 0.3)),
