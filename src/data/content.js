@@ -199,10 +199,19 @@ export const portfolio = [
     title: "Mirevio",
     category: "CRM",
     description:
-      "Un CRM pour gérer ses clients, ses devis, sa facturation et son planning au même endroit.",
+      "Un CRM pour gérer ses clients, ses devis et son planning au même endroit. Facturation via Peppol possible avec un abonnement.",
     image: "/projets/mirevio.webp",
     url: "https://mirevio.netlify.app",
     tags: ["Clients", "Devis", "Planning", "Application web"],
+  },
+  {
+    title: "JarvisAI",
+    category: "Plateforme d'apprentissage",
+    description:
+      "Une plateforme pour apprendre à apprivoiser l'IA en toute sécurité, une mission à la fois.",
+    image: "/projets/jarvisai.webp",
+    url: "https://jarvisai.be",
+    tags: ["IA", "Sécurité", "Apprentissage"],
   },
   {
     title: "Pasyvero",
