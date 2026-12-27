@@ -187,10 +187,10 @@ export const quotedPricing = [
 ];
 
 export const hosting = {
-  name: "Hébergement & maintenance",
+  name: "Nom de domaine & hébergement",
   description:
-    "Votre site reste en ligne et suivi. Pour une application web, ce suivi est sur devis.",
-  price: "19\u00a0€",
+    "Votre site reste en ligne et je m'occupe de l'hébergement. Sur devis pour une application web.",
+  price: "10\u00a0€",
   unit: "par mois, TVA comprise",
 };
 
@@ -332,7 +332,7 @@ export const faq = [
   {
     question: "Est-ce que vous vous occupez de la mise en ligne ?",
     answer:
-      "Oui. Je prends en charge la mise en ligne, l’hébergement et la maintenance de votre site grâce à un abonnement de 19 € TVA comprise par mois. Pour une application web, ce suivi est sur devis, car il dépend de la base de données et des outils externes utilisés.",
+      "Oui. Je m’occupe de la mise en ligne. Le nom de domaine et l’hébergement de votre site coûtent ensuite 10 € TVA comprise par mois. Pour une application web, l’hébergement est sur devis, car il dépend de la base de données et des outils externes utilisés.",
   },
   {
     question:
