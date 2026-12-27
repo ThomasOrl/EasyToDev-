@@ -196,6 +196,15 @@ export const hosting = {
 
 export const portfolio = [
   {
+    title: "Mirevio",
+    category: "CRM",
+    description:
+      "Un CRM pour gérer ses clients, ses devis, sa facturation et son planning au même endroit.",
+    image: "/projets/mirevio.webp",
+    url: "https://mirevio.netlify.app",
+    tags: ["Clients", "Devis", "Planning", "Application web"],
+  },
+  {
     title: "Pasyvero",
     category: "Site vitrine",
     description:
@@ -221,15 +230,6 @@ export const portfolio = [
     image: "/projets/stativo.webp",
     url: "https://stativo.onrender.com/welcome",
     tags: ["Football", "Stats", "Application web"],
-  },
-  {
-    title: "Mirevio",
-    category: "CRM",
-    description:
-      "Un CRM pour gérer ses clients, ses devis, sa facturation et son planning au même endroit.",
-    image: "/projets/mirevio.webp",
-    url: "https://mirevio.netlify.app",
-    tags: ["Clients", "Devis", "Planning", "Application web"],
   },
 ];
 
