@@ -101,6 +101,14 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
 
       <div id={detailsId} className="pricing-plan__drawer">
         <div ref={detailsRef} className="pricing-plan__details">
+          {plan.includes && (
+            <p
+              className="pricing-plan__line pricing-plan__line--includes"
+              style={{ "--i": 0 }}
+            >
+              {plan.includes}
+            </p>
+          )}
           <ul>
             {plan.features.map((feature, i) => (
               <li

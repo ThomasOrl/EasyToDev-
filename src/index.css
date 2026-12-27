@@ -1022,6 +1022,11 @@ img {
   color: #8ab8dc;
 }
 
+.pricing-plan__line--includes {
+  padding-bottom: 8px;
+  color: var(--text);
+}
+
 .pricing-plan__line--delivery {
   margin-top: 12px;
   padding: 14px 0 0;
