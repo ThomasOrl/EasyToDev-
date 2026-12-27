@@ -302,7 +302,7 @@ export const testimonials = [
   {
     name: "Patrick",
     company: "Pasyvero",
-    avatar: "/pasyvero-logo.png",
+    avatar: "/pasyvero-logo.webp",
     avatarAlt: "Logo Pasyvero",
     avatarIsLogo: true,
     content:

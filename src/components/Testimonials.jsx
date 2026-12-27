@@ -40,6 +40,8 @@ export default function Testimonials() {
               <img
                 src={testimonial.avatar}
                 alt={testimonial.avatarAlt || testimonial.name}
+                width="48"
+                height="48"
                 className={`w-12 h-12 ${
                   testimonial.avatarIsLogo
                     ? "rounded-xl border border-[#252525] bg-[#0b0b0b] p-1 object-contain"

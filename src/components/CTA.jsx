@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { config } from "../data/content";
 import SlatView from "./SlatView";
@@ -20,7 +20,7 @@ export default function CTA() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -49,7 +49,7 @@ export default function CTA() {
             <span>Réponse sous 48 h</span>
           </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

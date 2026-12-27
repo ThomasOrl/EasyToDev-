@@ -1,4 +1,4 @@
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Flow from "./components/Flow";
 import Stats from "./components/Stats";
@@ -15,27 +15,30 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="app">
-        <Navbar />
+    // Seulement les animations utilisées : écrire <m.div>, pas <motion.div>.
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div className="app">
+          <Navbar />
 
-        <main>
-          <Flow />
-          <Stats />
-          <Automation />
-          <Process />
-          <WhyMe />
-          <Services />
-          <Pricing />
-          <Portfolio />
-          <Testimonials />
-          <FAQ />
-          <CTA />
-        </main>
+          <main>
+            <Flow />
+            <Stats />
+            <Automation />
+            <Process />
+            <WhyMe />
+            <Services />
+            <Pricing />
+            <Portfolio />
+            <Testimonials />
+            <FAQ />
+            <CTA />
+          </main>
 
-        <Footer />
-      </div>
-    </MotionConfig>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

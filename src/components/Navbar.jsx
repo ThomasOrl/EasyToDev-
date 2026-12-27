@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { useScroll } from '../hooks/useScroll'
 import { config, navigation } from '../data/content'
@@ -68,7 +68,7 @@ export default function Navbar() {
       </header>
 
       {mobileOpen && (
-        <motion.nav
+        <m.nav
           id="mobile-navigation"
           aria-label="Navigation mobile"
           initial={{ opacity: 0, y: -20 }}
@@ -95,7 +95,7 @@ export default function Navbar() {
               <ArrowRight size={20} />
             </a>
           </div>
-        </motion.nav>
+        </m.nav>
       )}
     </>
   )

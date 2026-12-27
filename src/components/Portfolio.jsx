@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import {
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -43,7 +43,9 @@ function Project({ project }) {
           ))}
           <img
             src={project.image}
-            alt=""
+            srcSet={`${project.image.replace(".webp", "-1080.webp")} 1080w, ${project.image} 1800w`}
+            sizes="(min-width: 1250px) 672px, (min-width: 900px) 55vw, calc(100vw - 48px)"
+            alt={`Page d'accueil de ${project.title}`}
             width="1800"
             height="1010"
             className="project__image"
@@ -52,7 +54,7 @@ function Project({ project }) {
         </Slab>
       </div>
 
-      <motion.div {...reveal()} className="project__text">
+      <m.div {...reveal()} className="project__text">
         <p className="project__category">{project.category}</p>
         <h3 className="project__title">{project.title}</h3>
         <p className="project__description">{project.description}</p>
@@ -69,7 +71,7 @@ function Project({ project }) {
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         )}
-      </motion.div>
+      </m.div>
     </article>
   );
 }
@@ -78,12 +80,12 @@ export default function Portfolio() {
   return (
     <section id="portfolio" className="section">
       <div className="container">
-        <motion.p {...reveal()} className="portfolio-kicker">
+        <m.p {...reveal()} className="portfolio-kicker">
           Une sélection de projets
-        </motion.p>
-        <motion.h2 {...reveal(0.08)} className="section-title max-w-3xl">
+        </m.p>
+        <m.h2 {...reveal(0.08)} className="section-title max-w-3xl">
           Le numérique pensé dans les moindres détails.
-        </motion.h2>
+        </m.h2>
         <div className="projects">
           {portfolio.map((project) => (
             <Project key={project.title} project={project} />

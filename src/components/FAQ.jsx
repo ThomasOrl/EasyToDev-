@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { faq } from '../data/content'
 
@@ -9,18 +9,18 @@ export default function FAQ() {
   return (
     <section id="faq" className="section">
       <div className="container split">
-        <motion.h2
+        <m.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="section-title split__title"
         >
           FAQ
-        </motion.h2>
+        </m.h2>
 
         <div className="faq">
           {faq.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.question}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export default function FAQ() {
               </button>
 
               {/* Toujours présente dans la page, pour être lue par Google */}
-              <motion.div
+              <m.div
                 id={`faq-answer-${index}`}
                 role="region"
                 aria-labelledby={`faq-question-${index}`}
@@ -64,8 +64,8 @@ export default function FAQ() {
                 className="overflow-hidden"
               >
                 <div className="pb-7 pr-10 text-[#a1a1a1]">{item.answer}</div>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           ))}
         </div>
       </div>

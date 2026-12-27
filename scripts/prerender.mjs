@@ -5,7 +5,7 @@ import { readFile, rm, writeFile } from "node:fs/promises";
 const page = new URL("../dist/index.html", import.meta.url);
 const bundle = new URL("../node_modules/.cache/prerender/", import.meta.url);
 
-const { render } = await import(new URL("entry-server.js", bundle));
+const { render, structuredData } = await import(new URL("entry-server.js", bundle));
 const content = render();
 if (!content.includes("<h1")) throw new Error("Pré-rendu : la page générée est vide.");
 
@@ -23,6 +23,10 @@ if (cssPath) {
   replace(stylesheet, `<style>${css.trim()}</style>`);
 }
 replace(/<div id="root"><\/div>/, `<div id="root">${content}</div>`);
+
+// Fiche de l'activité pour les moteurs de recherche, tirée de content.js.
+const json = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+replace(/<\/head>/, `<script type="application/ld+json">${json}</script></head>`);
 
 await writeFile(page, html);
 await rm(bundle, { recursive: true });

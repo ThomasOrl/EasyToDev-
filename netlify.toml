@@ -4,3 +4,15 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Le nom de ces fichiers change à chaque version : le navigateur peut les garder.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Pour remplacer une image, changer son nom : elle est gardée 30 jours.
+[[headers]]
+  for = "/projets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

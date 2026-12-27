@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Clock3 } from "lucide-react";
 import { hosting, pricing, quotedPricing } from "../data/content";
 import { reveal } from "../lib/reveal";
@@ -37,7 +37,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
   }, [isOpen]);
 
   return (
-    <motion.div
+    <m.div
       ref={planRef}
       {...reveal(index * 0.12)}
       className={`pricing-plan${plan.recommended ? " pricing-plan--recommended" : ""}${isOpen ? " pricing-plan--open" : ""}`}
@@ -122,7 +122,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
           </p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -138,12 +138,12 @@ export default function Pricing() {
   return (
     <section className="section pricing-section">
       <div className="container">
-        <motion.p {...reveal()} className="portfolio-kicker">
+        <m.p {...reveal()} className="portfolio-kicker">
           Tarifs
-        </motion.p>
-        <motion.h2 {...reveal(0.08)} className="section-title">
+        </m.p>
+        <m.h2 {...reveal(0.08)} className="section-title">
           Un prix clair, selon votre projet.
-        </motion.h2>
+        </m.h2>
 
         <h3 className="pricing-group">Créer un nouveau site</h3>
         <div
@@ -171,7 +171,7 @@ export default function Pricing() {
         </h3>
         <div className="pricing-quoted">
           {quotedPricing.map((offer, index) => (
-            <motion.div
+            <m.div
               key={offer.name}
               {...reveal(index * 0.1)}
               className="offers__row"
@@ -179,7 +179,7 @@ export default function Pricing() {
               <h4 className="offers__name">{offer.name}</h4>
               <p className="offers__text">{offer.description}</p>
               <p className="offers__price">{offer.price}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -187,14 +187,14 @@ export default function Pricing() {
           Après la mise en ligne
         </h3>
         <div className="pricing-quoted">
-          <motion.div {...reveal()} className="offers__row">
+          <m.div {...reveal()} className="offers__row">
             <h4 className="offers__name">{hosting.name}</h4>
             <p className="offers__text">{hosting.description}</p>
             <p className="offers__price">
               {hosting.price}
               <span className="offers__unit">{hosting.unit}</span>
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         <p className="pricing-note">
