@@ -25,16 +25,19 @@ function Project({ project }) {
     if (!still) ref.current?.style.setProperty("--p", Math.min(1, Math.max(0, value)));
   });
 
+  // Sans adresse publique, l'image reste identique mais n'est pas cliquable.
+  const Slab = project.url ? "a" : "div";
+  const slabLink = project.url && {
+    href: project.url,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "aria-label": `Visiter le site ${project.title} (nouvel onglet)`,
+  };
+
   return (
     <article className="project">
       <div ref={ref} className="project__stage" style={{ "--p": still ? 1 : 0 }}>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project__slab"
-          aria-label={`Visiter le site ${project.title} (nouvel onglet)`}
-        >
+        <Slab {...slabLink} className="project__slab">
           {LAYERS.map((layer) => (
             <span key={layer} className="project__layer" style={{ "--i": layer }} aria-hidden="true" />
           ))}
@@ -46,7 +49,7 @@ function Project({ project }) {
             className="project__image"
             loading="lazy"
           />
-        </a>
+        </Slab>
       </div>
 
       <motion.div {...reveal()} className="project__text">
@@ -54,16 +57,18 @@ function Project({ project }) {
         <h3 className="project__title">{project.title}</h3>
         <p className="project__description">{project.description}</p>
         <p className="project__tags">{project.tags.join(" · ")}</p>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project__link"
-        >
-          Visiter le site
-          <span className="sr-only"> {project.title} (nouvel onglet)</span>
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project__link"
+          >
+            Visiter le site
+            <span className="sr-only"> {project.title} (nouvel onglet)</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
       </motion.div>
     </article>
   );

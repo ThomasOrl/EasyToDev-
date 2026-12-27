@@ -222,6 +222,15 @@ export const portfolio = [
     url: "https://stativo.onrender.com/welcome",
     tags: ["Football", "Stats", "Application web"],
   },
+  {
+    title: "Mirevio",
+    category: "CRM",
+    description:
+      "Un CRM pour gérer ses clients, ses devis, sa facturation et son planning au même endroit.",
+    image: "/projets/mirevio.webp",
+    url: "https://mirevio.netlify.app",
+    tags: ["Clients", "Devis", "Planning", "Application web"],
+  },
 ];
 
 export const process = [
