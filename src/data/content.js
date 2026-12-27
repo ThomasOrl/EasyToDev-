@@ -26,22 +26,22 @@ export const stats = [
 
 export const services = [
   {
-    scene: "landing",
-    title: "Landing Page",
-    description:
-      "Création de landing pages modernes destinées à présenter une offre ou générer des prospects.",
-  },
-  {
     scene: "showcase",
     title: "Site vitrine",
     description:
-      "Création de sites professionnels pour présenter une entreprise, une activité ou une marque.",
+      "Une landing page ou un site de plusieurs pages, pour présenter votre activité et recevoir des demandes.",
   },
   {
     scene: "redesign",
     title: "Refonte & optimisation",
     description:
       "Modernisation d'un site existant : design, vitesse, confort sur mobile et prise de contact.",
+  },
+  {
+    scene: "app",
+    title: "Application web",
+    description:
+      "Un outil en ligne à votre image : espace client, suivi, réservations ou tableau de bord. Sur\u00a0devis.",
   },
 ];
 
@@ -115,9 +115,9 @@ export const automation = {
 
 export const pricing = [
   {
-    name: "Starter",
+    name: "Landing page",
     price: 299,
-    description: "Pour une landing page simple et efficace.",
+    description: "Une seule page pour présenter une offre et recevoir des demandes.",
     delivery: "Livraison sous 1 semaine",
     features: [
       "1 landing page",
@@ -128,13 +128,13 @@ export const pricing = [
       "Formulaire de contact",
       "Livraison rapide",
     ],
-    cta: "Choisir Starter",
+    cta: "Démarrer ma page",
     recommended: false,
   },
   {
-    name: "Pro",
-    price: 599,
-    description: "Pour une présence web plus complète.",
+    name: "Site vitrine",
+    price: 699,
+    description: "Jusqu’à 5 pages pour présenter toute votre activité.",
     delivery: "Livraison sous 2 à 3 semaines",
     features: [
       "Jusqu’à 5 sections/pages",
@@ -144,17 +144,16 @@ export const pricing = [
       "Animations modernes",
       "Optimisation SEO de base",
       "Formulaire de contact",
-      "Intégration analytics",
       "Support après livraison",
     ],
-    cta: "Choisir Pro",
+    cta: "Démarrer mon site",
     recommended: true,
     badge: "Le plus choisi",
   },
   {
-    name: "Premium",
-    price: 1099,
-    description: "Pour les projets nécessitant une expérience plus poussée.",
+    name: "Site avancé",
+    price: 1199,
+    description: "Un site avec plus d’animations et des outils connectés.",
     delivery: "Livraison en fonction du projet",
     features: [
       "Site entièrement sur mesure",
@@ -170,6 +169,30 @@ export const pricing = [
     recommended: false,
   },
 ];
+
+// Pas de prix fixe : le devis dépend de l'existant ou des fonctions.
+export const quotedPricing = [
+  {
+    name: "Refonte & optimisation",
+    description:
+      "Vous avez déjà un site. Le prix dépend de ce qu'il faut garder ou refaire.",
+    price: "Sur devis",
+  },
+  {
+    name: "Application web",
+    description:
+      "Vous avez besoin d'un outil en ligne. Le prix dépend des fonctions prévues.",
+    price: "Sur devis",
+  },
+];
+
+export const hosting = {
+  name: "Hébergement & maintenance",
+  description:
+    "Votre site reste en ligne et suivi. Pour une application web, ce suivi est sur devis.",
+  price: "19\u00a0€",
+  unit: "par mois, TVA comprise",
+};
 
 export const portfolio = [
   {
@@ -294,7 +317,7 @@ export const faq = [
   {
     question: "Combien de temps faut-il pour réaliser un projet ?",
     answer:
-      "Le délai dépend de l’offre choisie : comptez environ une semaine pour une landing page Starter et deux à trois semaines pour un site Pro. Pour un projet Premium, le calendrier est défini selon les besoins et les fonctionnalités prévues.",
+      "Le délai dépend de l’offre choisie : comptez environ une semaine pour une landing page et deux à trois semaines pour un site vitrine. Pour un site avancé, une refonte ou une application web, le calendrier est défini selon les besoins et les fonctionnalités prévues.",
   },
   {
     question: "Est-ce que le design est personnalisé ?",
@@ -309,7 +332,7 @@ export const faq = [
   {
     question: "Est-ce que vous vous occupez de la mise en ligne ?",
     answer:
-      "Oui. Je prends en charge la mise en ligne, l’hébergement et la maintenance de votre site grâce à un abonnement de 9 € par mois. Vous profitez ainsi d’un site hébergé et suivi tout au long de l’année.",
+      "Oui. Je prends en charge la mise en ligne, l’hébergement et la maintenance de votre site grâce à un abonnement de 19 € TVA comprise par mois. Pour une application web, ce suivi est sur devis, car il dépend de la base de données et des outils externes utilisés.",
   },
   {
     question:

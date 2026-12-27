@@ -144,25 +144,13 @@ function launch({ put, t, hover, time }) {
   }
 }
 
-// Sites web : une page posée à plat, et ses éléments au-dessus.
+// Sites web : les éléments d'une page, posés au-dessus d'elle.
 const PAGE = [
   { x: 0, z: -58, w: 84, d: 8 },
   { x: 0, z: -29, w: 84, d: 38 },
   { x: -29, z: 13, w: 26, d: 32 },
   { x: 0, z: 13, w: 26, d: 32 },
-  { x: 29, z: 13, w: 26, d: 32 },
-  { x: 0, z: 47, w: 44, d: 14, accent: true },
 ];
-
-function landing({ put, t, hover, time }) {
-  const base = smooth(t * 1.8);
-  put(0, 3, 0, 102 * base, 5, 142 * base);
-  PAGE.forEach((part, i) => {
-    const p = stagger((t - 0.1) / 0.9, i, 6, 0.5);
-    const lift = 9 + hover * (5 + i * 3) + Math.sin(time * 0.8 - i * 0.6) * 1.2;
-    put(part.x, lift + (1 - p) * 90, part.z, part.w * p, 5, part.d * p, { glow: part.accent ? 0.85 : 0.08 });
-  });
-}
 
 function showcase({ put, t, hover, time }) {
   for (let page = 0; page < 3; page += 1) {
@@ -178,7 +166,58 @@ function showcase({ put, t, hover, time }) {
   }
 }
 
-// Refonte : un site plus complet que la landing page, et sa version mobile à côté.
+// Application : un menu, un tableau en trois colonnes, et une carte qui avance
+// d'une colonne à l'autre.
+const COLUMNS = [-23, 14, 51];
+const ROWS = [-19, 8, 35];
+const CARDS = [
+  [0, 0],
+  [0, 1],
+  [1, 0],
+  [2, 0],
+  [2, 1],
+];
+
+function app({ put, t, hover, time, clock }) {
+  const base = smooth(t * 2);
+  put(0, 3, 0, 156 * base, 5, 116 * base);
+
+  for (let i = 0; i < 5; i += 1) {
+    const p = stagger((t - 0.15) / 0.85, i, 5, 0.5);
+    put(-61, 9 + hover * 3 + (1 - p) * 60, -45 + i * 15, 22 * p, 4, 8 * p, { glow: i === 1 ? 0.6 : 0.08 });
+  }
+  const bar = smooth((t - 0.2) / 0.5);
+  put(3, 9 + hover * 3 + (1 - bar) * 60, -46, 72 * bar, 4, 8 * bar, { glow: 0.08 });
+  put(61, 9 + hover * 3 + (1 - bar) * 60, -46, 12 * bar, 4, 8 * bar, { glow: 0.3 });
+
+  COLUMNS.forEach((x, i) => {
+    const p = stagger((t - 0.2) / 0.6, i, 3, 0.5);
+    put(x, 8 + (1 - p) * 50, 8, 33 * p, 2.5, 86 * p);
+  });
+  const cardY = 13 + hover * 6;
+  CARDS.forEach(([col, row], i) => {
+    const p = stagger((t - 0.35) / 0.65, i, CARDS.length, 0.5);
+    put(COLUMNS[col], cardY + (1 - p) * 80 + Math.sin(time * 0.8 - i) * 0.6, ROWS[row], 26 * p, 4, 21 * p, { glow: 0.12 });
+  });
+
+  // La carte bleue commence au milieu : la vue immobile la montre aussi.
+  const u = (clock * 0.07 + 0.5) % 1;
+  const first = smooth((u - 0.16) / 0.22);
+  const second = smooth((u - 0.62) / 0.22);
+  const size = smooth(u / 0.08) * smooth((1 - u) / 0.08) * smooth((t - 0.6) / 0.4);
+  const flight = Math.sin(first * Math.PI) + Math.sin(second * Math.PI);
+  put(
+    COLUMNS[0] + (first + second) * 37,
+    cardY + flight * 26,
+    lerp(lerp(ROWS[2], ROWS[1], first), ROWS[2], second),
+    26 * size,
+    4,
+    21 * size,
+    { glow: 0.85 },
+  );
+}
+
+// Refonte : un site complet, et sa version mobile à côté.
 const SITE = { x: -11, z: -11, w: 106, d: 144 };
 const PHONE = { x: 70, z: 9, w: 38, d: 68 };
 const REDESIGN = [
@@ -288,8 +327,8 @@ export const scenes = {
   plan: { pose: plan, height: 210, width: 210, y: 34 },
   build: { pose: build, height: 210, width: 210, y: 34 },
   launch: { pose: launch, height: 210, width: 210, y: 34 },
-  landing: { pose: landing, height: 210, width: 230, y: 20 },
-  showcase: { pose: showcase, height: 210, width: 250, y: 34 },
+  showcase: { pose: showcase, height: 210, width: 274, y: 34 },
+  app: { pose: app, height: 190, width: 210, y: 12 },
   redesign: { pose: redesign, height: 190, width: 210, y: 16 },
   offer1: { pose: offer(2), height: 206, width: 224, y: 32 },
   offer2: { pose: offer(5), height: 206, width: 224, y: 32 },

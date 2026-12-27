@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Clock3 } from "lucide-react";
-import { pricing } from "../data/content";
+import { hosting, pricing, quotedPricing } from "../data/content";
 import { reveal } from "../lib/reveal";
 import SlatView from "./SlatView";
 
@@ -65,7 +65,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
       <SlatView scene={`offer${index + 1}`} className="pricing-plan__view" />
 
       <div className="pricing-plan__head">
-        <h3 className="pricing-plan__name">{plan.name}</h3>
+        <h4 className="pricing-plan__name">{plan.name}</h4>
         {plan.badge && (
           <span className="pricing-plan__badge">{plan.badge}</span>
         )}
@@ -86,7 +86,7 @@ function Plan({ plan, index, isOpen, onOpen, onClose }) {
         <ArrowRight size={16} />
       </a>
 
-      {/* Écrans tactiles uniquement : pas de survol possible */}
+      {/* À la souris, simple repère : le survol ouvre déjà le détail */}
       <button
         type="button"
         className="pricing-plan__toggle"
@@ -138,9 +138,14 @@ export default function Pricing() {
   return (
     <section className="section pricing-section">
       <div className="container">
-        <motion.h2 {...reveal()} className="section-title">
-          Sites web : des offres simples et transparentes.
+        <motion.p {...reveal()} className="portfolio-kicker">
+          Tarifs
+        </motion.p>
+        <motion.h2 {...reveal(0.08)} className="section-title">
+          Un prix clair, selon votre projet.
         </motion.h2>
+
+        <h3 className="pricing-group">Créer un nouveau site</h3>
         <div
           ref={gridRef}
           className={`pricing-grid${openPlan ? " pricing-grid--open" : ""}`}
@@ -161,9 +166,40 @@ export default function Pricing() {
           ))}
         </div>
 
+        <h3 className="pricing-group pricing-group--quoted">
+          Améliorer un site ou créer une application
+        </h3>
+        <div className="pricing-quoted">
+          {quotedPricing.map((offer, index) => (
+            <motion.div
+              key={offer.name}
+              {...reveal(index * 0.1)}
+              className="offers__row"
+            >
+              <h4 className="offers__name">{offer.name}</h4>
+              <p className="offers__text">{offer.description}</p>
+              <p className="offers__price">{offer.price}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <h3 className="pricing-group pricing-group--quoted">
+          Après la mise en ligne
+        </h3>
+        <div className="pricing-quoted">
+          <motion.div {...reveal()} className="offers__row">
+            <h4 className="offers__name">{hosting.name}</h4>
+            <p className="offers__text">{hosting.description}</p>
+            <p className="offers__price">
+              {hosting.price}
+              <span className="offers__unit">{hosting.unit}</span>
+            </p>
+          </motion.div>
+        </div>
+
         <p className="pricing-note">
-          Chaque projet étant différent, un devis personnalisé peut être proposé
-          après discussion.
+          Le prix exact est confirmé par un devis, après l’appel gratuit de
+          20&nbsp;minutes.
         </p>
       </div>
     </section>

@@ -772,8 +772,35 @@ img {
   --open-duration: 1200ms;
   --open-ease: var(--open-duration) cubic-bezier(0.4, 0, 0.1, 1);
   display: grid;
-  margin-top: 56px;
+  margin-top: 20px;
   border-block: 1px solid var(--border);
+}
+
+/* Les deux familles de tarifs : prix fixes, puis sur devis */
+.pricing-group {
+  margin-top: 48px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.pricing-group--quoted {
+  margin-top: 64px;
+}
+
+.pricing-quoted {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.offers__unit {
+  display: block;
+  margin-top: 6px;
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
 }
 
 .pricing-plan {
@@ -1018,7 +1045,7 @@ img {
 
 @media (hover: hover) and (pointer: fine) {
   .pricing-plan__toggle {
-    display: none;
+    pointer-events: none;
   }
 }
 
