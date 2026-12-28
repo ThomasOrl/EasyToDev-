@@ -184,7 +184,7 @@ export const quotedPricing = [
 export const hosting = {
   name: "Nom de domaine & hébergement",
   description:
-    "Votre site reste en ligne et je m'occupe de l'hébergement. Sur devis pour une application web.",
+    "Je m'occupe du déploiement, de l'hébergement et de votre nom de domaine\u00a0: vous n'avez rien à faire. Sur devis pour une application web.",
   price: "10\u00a0€",
   unit: "par mois, TVA comprise",
 };
