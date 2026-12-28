@@ -7,6 +7,7 @@ import Automation from "./components/Automation";
 import Pricing from "./components/Pricing";
 import Portfolio from "./components/Portfolio";
 import Process from "./components/Process";
+import About from "./components/About";
 import WhyMe from "./components/WhyMe";
 import Testimonials from "./components/Testimonials";
 import FAQ from "./components/FAQ";
@@ -26,6 +27,7 @@ function App() {
             <Stats />
             <Automation />
             <Process />
+            <About />
             <WhyMe />
             <Services />
             <Pricing />

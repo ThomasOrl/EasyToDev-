@@ -266,6 +266,21 @@ export const process = [
   },
 ];
 
+export const about = {
+  title: "Le visage derrière EasyToDev, c'est moi, Thomas.",
+  role: "Fondateur d'EasyToDev · Développement web & Automatisation",
+  image: "/thomas.webp",
+  imageAlt: "Portrait de Thomas, créateur d'EasyToDev",
+  paragraphs: [
+    "Enfant, j'étais déjà attiré par les ordinateurs et par l'idée que chaque détail pouvait être personnalisé. Tout a commencé avec MSN, Skype, les blogs, et puis Facebook. J'aimais créer, personnaliser et peaufiner chaque détail pour que tout soit exactement comme je l'imaginais.",
+    "Avec le temps, cette curiosité est devenue une véritable passion pour le développement et la création numérique.",
+    "Même à l'ère de l'intelligence artificielle, j'ai conservé ce même souci du détail. Derrière la rigueur du code et la logique des systèmes, il existe une véritable place pour la créativité, le sens esthétique et les idées. C'est cette dimension humaine qui, selon moi, fait toute la différence.",
+    "Aujourd'hui, je mets cette passion au service d'EasyToDev. À travers le développement web et l'automatisation, mon objectif est de concevoir des solutions modernes, utiles et adaptées aux besoins de chaque entreprise.",
+  ],
+  closing:
+    "Derrière chaque projet, il y a avant tout une personne qui prend le temps de comprendre vos besoins et de donner vie à vos idées.",
+};
+
 export const whyMe = [
   {
     title: "Partir de vos besoins",
