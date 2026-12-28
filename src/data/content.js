@@ -338,6 +338,11 @@ export const faq = [
       "Oui, absolument. Chaque projet bénéficie d'un design sur mesure, adapté à votre marque et à vos objectifs. Aucun template n'est utilisé.",
   },
   {
+    question: "Utilisez-vous l'IA pour créer les sites ?",
+    answer:
+      "Oui, j'utilise l'IA au quotidien pour aller plus vite sur certaines tâches. En effet, à l'heure actuelle, il est très rare de trouver un développeur qui s'en passe totalement. L'intelligence artificielle est un outil, pas un remplacement de mon expertise. C'est moi qui conçois votre site, qui relis le code et qui teste tout avant la livraison, sur ordinateur comme sur mobile.",
+  },
+  {
     question: "Est-ce que le site est responsive ?",
     answer:
       "Oui, tous les sites sont entièrement responsive et optimisés pour offrir une expérience parfaite sur mobile, tablette et desktop.",
