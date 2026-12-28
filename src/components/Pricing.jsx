@@ -5,7 +5,7 @@ import { hosting, pricing, quotedPricing } from "../data/content";
 import { reveal } from "../lib/reveal";
 import SlatView from "./SlatView";
 
-// 1099 → 1 099, avec une espace fine insécable.
+// 1990 → 1 990, avec une espace fine insécable.
 const formatPrice = (price) =>
   String(price).replace(/\B(?=(\d{3})+$)/g, "\u202f");
 

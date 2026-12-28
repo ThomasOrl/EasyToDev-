@@ -116,7 +116,7 @@ export const automation = {
 export const pricing = [
   {
     name: "Landing page",
-    price: 299,
+    price: 390,
     description: "Une seule page pour présenter une offre et recevoir des demandes.",
     delivery: "Livraison sous 1 semaine",
     features: [
@@ -131,7 +131,7 @@ export const pricing = [
   },
   {
     name: "Site vitrine",
-    price: 699,
+    price: 990,
     description: "Jusqu’à 5 pages pour présenter toute votre activité.",
     delivery: "Livraison sous 2 à 3 semaines",
     includes: "Tout ce que comprend la Landing page, plus\u00a0:",
@@ -147,7 +147,7 @@ export const pricing = [
   },
   {
     name: "Site avancé",
-    price: 1199,
+    price: 1990,
     description: "Un site complet, à faire évoluer vous-même.",
     delivery: "Livraison en fonction du projet",
     includes: "Tout ce que comprend le Site vitrine, plus\u00a0:",
@@ -325,7 +325,7 @@ export const faq = [
   {
     question: "Combien coûte une landing page ?",
     answer:
-      "Les tarifs commencent à 299€ prix hors TVA pour une landing page simple. Chaque projet étant unique, un devis personnalisé est proposé après discussion de vos besoins.",
+      "Les tarifs commencent à 390 € HTVA pour une landing page simple. Chaque projet étant unique, un devis personnalisé est proposé après discussion de vos besoins.",
   },
   {
     question: "Combien de temps faut-il pour réaliser un projet ?",
