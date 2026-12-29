@@ -267,8 +267,8 @@ export const process = [
 ];
 
 export const about = {
-  title: "Le visage derrière EasyToDev, c'est moi, Thomas.",
-  role: "Fondateur d'EasyToDev · Développement web & Automatisation",
+  title: "Le visage derrière EasyToDev.",
+  role: "Thomas · Fondateur d'EasyToDev · Développement web & Automatisation",
   image: "/thomas.webp",
   imageAlt: "Portrait de Thomas, créateur d'EasyToDev",
   paragraphs: [
