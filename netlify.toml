@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Une seule adresse pour Google : l'adresse Netlify renvoie vers easytodev.net.
+[[redirects]]
+  from = "https://easytodev.netlify.app/*"
+  to = "https://easytodev.net/:splat"
+  status = 301
+  force = true
+
 # Le nom de ces fichiers change à chaque version : le navigateur peut les garder.
 [[headers]]
   for = "/assets/*"
