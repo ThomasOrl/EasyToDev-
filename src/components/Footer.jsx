@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <div className="text-xl font-semibold mb-2">{config.name}</div>
             <p className="text-sm text-[#a1a1a1]">
-              Automatisation, IA et sites web pour petites entreprises.
+              Automatisation, IA et sites web pour indépendants, petites et moyennes entreprises.
             </p>
           </div>
 

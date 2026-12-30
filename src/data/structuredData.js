@@ -39,7 +39,7 @@ export const structuredData = {
       image: `${url}og-image.jpg`,
       logo: `${url}apple-touch-icon.png`,
       description:
-        "Automatisation, IA et création de sites web pour indépendants et petites entreprises.",
+        "Automatisation, IA et création de sites web pour indépendants, petites et moyennes entreprises.",
       address: { "@type": "PostalAddress", addressCountry: "BE" },
       areaServed: ["Belgique", "France"].map((name) => ({ "@type": "Country", name })),
       sameAs: profiles,
